@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import CTABlock from '@/components/primitives/CTABlock'
 import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
 import { Eyebrow, Heading, Section, Text } from '@/components/primitives'
 import { EXCLUSIONS, MECHANISM, PROCESS } from '@/lib/content'
 
-export const metadata: Metadata = {
-  title: 'Approach',
-  description:
-    'How we work: we build the site first, you open it on your own phone, and you decide. Four steps, no discovery theatre, no deposit against a deck.',
-}
+export const metadata: Metadata = pageMeta(
+  'Approach',
+  'How we work: we build the site first, you open it on your own phone, and you decide. Four steps, no discovery theatre, no deposit against a deck.',
+  '/approach',
+)
 
 export default function ApproachPage() {
   return (

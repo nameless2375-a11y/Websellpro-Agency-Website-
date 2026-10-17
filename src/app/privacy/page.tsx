@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import LegalPage from '@/components/primitives/LegalPage'
 import { siteConfig } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description: 'What we collect, why, and how to have it removed.',
-}
+export const metadata: Metadata = pageMeta(
+  'Privacy',
+  'What we collect, why, and how to have it removed.',
+  '/privacy',
+)
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
       lead="Short, because we collect very little. If you have a question this does not answer, email us and you will get a real reply."
-      updated="20 September 2026"
+      updated="17 October 2026"
       clauses={[
         {
           heading: 'What we collect',
@@ -24,11 +26,13 @@ export default function PrivacyPage() {
         },
         {
           heading: 'Where it goes',
-          body: 'Form submissions are delivered to our own systems and to a spreadsheet we control. Our site is hosted on Vercel, which processes standard request data under its own privacy terms.',
+          body: 'Form submissions are delivered to our own systems and to a spreadsheet we control. Our site is hosted on Vercel, which processes standard request data under its own privacy terms. To stop spam, the form briefly holds the sending IP address in memory (minutes, never stored) to limit repeat submissions.',
         },
         {
           heading: 'Cookies and analytics',
-          body: 'This site sets no tracking or advertising cookies. If we add analytics later, this page will be updated before it goes live, not after.',
+          body: process.env.NEXT_PUBLIC_GA_ID
+            ? 'No advertising cookies. If you accept the banner, Google Analytics 4 sets cookies to count visits and pages viewed (IP addresses anonymised). If you decline, nothing is loaded. To change your answer, clear this site’s data in your browser and the banner returns.'
+            : 'This site sets no tracking or advertising cookies and runs no analytics. If we add analytics later, this page will be updated before it goes live, not after.',
         },
         {
           heading: 'How long we keep it',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import CTABlock from '@/components/primitives/CTABlock'
 import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
@@ -6,11 +7,11 @@ import EngagementCard from '@/components/pricing/EngagementCard'
 import { Eyebrow, Heading, Section, Text } from '@/components/primitives'
 import { ENGAGEMENTS, QUESTIONS } from '@/lib/content'
 
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Two engagement models: studio projects quoted per brief, and a fixed-price local business site at ₹4,999. You see the finished site before you are invoiced.',
-}
+export const metadata: Metadata = pageMeta(
+  'Pricing',
+  'Two engagement models: studio projects quoted per brief, and a fixed-price local business site at ₹4,999. You see the finished site before you are invoiced.',
+  '/pricing',
+)
 
 export default function PricingPage() {
   return (

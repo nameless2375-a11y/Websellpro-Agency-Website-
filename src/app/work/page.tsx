@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import Image from 'next/image'
 import CTABlock from '@/components/primitives/CTABlock'
 import PageHeader from '@/components/primitives/PageHeader'
@@ -7,11 +8,11 @@ import DemoViewer from '@/components/work/DemoViewer'
 import { Button, Eyebrow, Heading, Section, Text, TextLink } from '@/components/primitives'
 import { DEMOS, EVIDENCE, PRODUCTION_RECORD } from '@/lib/content'
 
-export const metadata: Metadata = {
-  title: 'Work',
-  description:
-    'Ten working websites, one for each kind of local business — café, restaurant, gym, clinic, dentist, salon, bakery, real estate, interior design and yoga. Each has its own design system and is live to click through. Studio demonstrations for fictional businesses, honestly labelled.',
-}
+export const metadata: Metadata = pageMeta(
+  'Work',
+  'Ten working websites, one for each kind of local business — café, restaurant, gym, clinic, dentist, salon, bakery, real estate, interior design and yoga. Each has its own design system and is live to click through. Studio demonstrations for fictional businesses, honestly labelled.',
+  '/work',
+)
 
 export default function WorkPage() {
   return (

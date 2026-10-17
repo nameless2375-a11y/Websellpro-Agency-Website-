@@ -1,76 +1,74 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { siteConfig } from '@/lib/site'
 
 /**
- * Posts the payload shape the contact webhook (NEXT_PUBLIC_N8N_WEBHOOK)
- * expects. Do not change these keys without updating the receiving
- * workflow — the contract is shared.
+ * Posts to /api/contact (server validation, honeypot, rate limit) and moves to
+ * /thank-you on success. If the message cannot be delivered, the visitor gets the
+ * same message prefilled for WhatsApp or email, so a lead is never lost to an error.
  *
  * Real labels, native input types, one field per row. No placeholder-as-label.
  */
 export default function ContactForm() {
-  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
-  const [error, setError] = useState('')
+  const router = useRouter()
+  const [state, setState] = useState<'idle' | 'sending'>('idle')
+  const [fallback, setFallback] = useState<{ reason: string; text: string } | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError('')
+    setFallback(null)
     setState('sending')
 
     const form = e.currentTarget
-    const payload = {
-      name: (form.elements.namedItem('name') as HTMLInputElement)?.value ?? '',
-      email: (form.elements.namedItem('email') as HTMLInputElement)?.value ?? '',
-      businessName: (form.elements.namedItem('company') as HTMLInputElement)?.value ?? '',
-      message: (form.elements.namedItem('message') as HTMLTextAreaElement)?.value ?? '',
-      source: 'websellpro-agency-contact',
-      submittedAt: new Date().toISOString(),
+    const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? ''
+    const data = {
+      name: value('name'),
+      email: value('email'),
+      company: value('company'),
+      message: value('message'),
+      website: value('website'),
     }
-
-    const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK
+    const text = `Hi WebSellPro — ${data.name}${data.company ? ` (${data.company})` : ''} here.\n\n${data.message}\n\nReply to: ${data.email}`
 
     try {
-      if (!webhook) throw new Error('Contact endpoint is not configured yet.')
-      const res = await fetch(webhook, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(data),
       })
-      if (!res.ok) throw new Error('Request failed')
-      setState('sent')
+      if (res.ok) {
+        router.push('/thank-you')
+        return
+      }
+      setFallback({
+        reason:
+          res.status === 429
+            ? 'That’s a few messages in a short time, so the form is paused for a few minutes.'
+            : res.status === 400
+              ? 'Please check your name, email and message, then try again — or send it directly:'
+              : 'The form couldn’t deliver your message just now.',
+        text,
+      })
     } catch {
-      setState('idle')
-      setError(
-        `We couldn’t send that. Email ${siteConfig.contact.email} or call ${siteConfig.contact.phone} and it will reach us.`,
-      )
+      setFallback({ reason: 'The form couldn’t deliver your message just now.', text })
     }
-  }
-
-  if (state === 'sent') {
-    return (
-      <div className="rounded-md border border-rule bg-paper-raised p-8" role="status">
-        <p className="font-display text-display-m text-ink">Message sent.</p>
-        <p className="measure mt-4 text-body text-ink-body">
-          We read everything that comes in and reply in our own words, usually within a
-          working day. If it is urgent, {siteConfig.contact.phone} is the fastest route.
-        </p>
-      </div>
-    )
+    setState('idle')
   }
 
   const field =
     'mt-2 w-full rounded-md border border-rule bg-paper-raised px-4 py-3 text-body text-ink placeholder:text-ink-muted/60'
   const labelClass = 'block text-small font-medium text-ink'
+  const waNumber = siteConfig.contact.phoneHref.replace(/\D/g, '')
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div>
         <label htmlFor="name" className={labelClass}>
           Your name
         </label>
-        <input id="name" name="name" type="text" autoComplete="name" required className={field} />
+        <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} className={field} />
       </div>
 
       <div>
@@ -84,6 +82,7 @@ export default function ContactForm() {
           inputMode="email"
           autoComplete="email"
           required
+          maxLength={200}
           className={field}
         />
       </div>
@@ -92,26 +91,40 @@ export default function ContactForm() {
         <label htmlFor="company" className={labelClass}>
           Business name <span className="font-normal text-ink-muted">(optional)</span>
         </label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          autoComplete="organization"
-          className={field}
-        />
+        <input id="company" name="company" type="text" autoComplete="organization" maxLength={160} className={field} />
       </div>
 
       <div>
         <label htmlFor="message" className={labelClass}>
           What does the site need to do?
         </label>
-        <textarea id="message" name="message" rows={6} required className={field} />
+        <textarea id="message" name="message" rows={6} required maxLength={5000} className={field} />
       </div>
 
-      {error && (
-        <p role="alert" className="text-small text-signal">
-          {error}
-        </p>
+      {/* Honeypot: hidden from people and screen readers; bots fill every field. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {fallback && (
+        <div role="alert" className="rounded-md border border-rule bg-paper-raised p-5">
+          <p className="text-small text-ink">{fallback.reason} Your message is ready to send another way:</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent(fallback.text)}`}
+              className="inline-flex min-h-11 items-center rounded-md bg-accent px-5 text-small font-medium text-paper hover:bg-accent-hover"
+            >
+              Send on WhatsApp
+            </a>
+            <a
+              href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(fallback.text)}`}
+              className="inline-flex min-h-11 items-center rounded-md border border-rule px-5 text-small font-medium text-ink hover:border-ink"
+            >
+              Send by email
+            </a>
+          </div>
+        </div>
       )}
 
       <button

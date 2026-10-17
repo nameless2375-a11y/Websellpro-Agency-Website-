@@ -4,6 +4,7 @@ import './globals.css'
 import { siteConfig } from '@/lib/site'
 import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
+import Analytics from '@/components/layout/Analytics'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Navigation />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   )

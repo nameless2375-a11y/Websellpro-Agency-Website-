@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import ContactForm from '@/components/contact/ContactForm'
 import PageHeader from '@/components/primitives/PageHeader'
 import { Eyebrow, Section, Text } from '@/components/primitives'
 import { siteConfig } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description:
-    'Tell us what the site has to do. Email, phone, or the form — whichever you prefer. No call required to get a quote.',
-}
+export const metadata: Metadata = pageMeta(
+  'Contact',
+  'Tell us what the site has to do. Email, phone, or the form — whichever you prefer. No call required to get a quote.',
+  '/contact',
+)
 
 export default function ContactPage() {
   return (

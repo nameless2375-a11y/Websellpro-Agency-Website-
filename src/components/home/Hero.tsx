@@ -63,10 +63,10 @@ export default function Hero() {
         <figure className="group mt-14 md:mt-20">
           <div className="enter-media media-frame relative aspect-[390/470] overflow-hidden rounded-md bg-paper-sunken sm:aspect-[16/10]">
             <picture>
-              <source media="(min-width: 768px)" srcSet="/work/noir-desktop.webp" />
+              <source media="(min-width: 768px)" srcSet="/work/kettle-and-kiln-desktop.webp" />
               <img
-                src="/work/noir-mobile.webp"
-                alt="A café website built on our Noir design system: full-bleed evening photograph, serif display name, rating and opening hours"
+                src="/work/kettle-and-kiln-mobile.webp"
+                alt="The Kettle & Kiln café website: a large ink-brown serif headline with one word in tomato red, beside a close-up photograph of roasted coffee beans"
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-top"
@@ -74,7 +74,8 @@ export default function Hero() {
             </picture>
           </div>
           <figcaption className="media-caption enter enter-6 mt-4 text-small text-ink-muted">
-            Noir, one of our design systems — rendered with a fictional sample business.
+            Kettle &amp; Kiln, one of ten live sites we built for fictional businesses — each with its
+            own design system.
           </figcaption>
         </figure>
       </div>

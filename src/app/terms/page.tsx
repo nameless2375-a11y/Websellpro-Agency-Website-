@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import LegalPage from '@/components/primitives/LegalPage'
 
-export const metadata: Metadata = {
-  title: 'Terms',
-  description: 'How an engagement works, when payment is due, and what you own at the end.',
-}
+export const metadata: Metadata = pageMeta(
+  'Terms',
+  'How an engagement works, when payment is due, and what you own at the end.',
+  '/terms',
+)
 
 export default function TermsPage() {
   return (

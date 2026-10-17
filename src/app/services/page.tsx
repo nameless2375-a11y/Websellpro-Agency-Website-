@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import CTABlock from '@/components/primitives/CTABlock'
 import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
 import { Eyebrow, Heading, Section, Text, TextLink } from '@/components/primitives'
 import { CAPABILITIES, SERVICES } from '@/lib/content'
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description:
-    'Website design and build, rebuilds and rescues, and fixed-price local business sites. Production Next.js, measured performance, repository yours at handover.',
-}
+export const metadata: Metadata = pageMeta(
+  'Services',
+  'Website design and build, rebuilds and rescues, and fixed-price local business sites. Production Next.js, measured performance, repository yours at handover.',
+  '/services',
+)
 
 /** Industries: a quiet line, not nine icon cards. */
 const INDUSTRIES = [
