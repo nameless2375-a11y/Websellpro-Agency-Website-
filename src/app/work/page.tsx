@@ -13,7 +13,7 @@ import { breadcrumb } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Work',
-  'Ten working websites, one for each kind of local business — café, restaurant, gym, clinic, dentist, salon, bakery, real estate, interior design and yoga. Each has its own design system and is live to click through. Studio demonstrations for fictional businesses, honestly labelled.',
+  'Ten live demo websites for local businesses, from cafés to dentists to yoga studios. Studio demonstrations for fictional businesses, honestly labelled.',
   '/work',
 )
 

@@ -20,7 +20,7 @@ export const siteConfig = {
   name: 'WebSellPro',
   tagline: 'A web studio for businesses that have outgrown a template',
   description:
-    'We design and build production websites, and we show you the working site before you pay. Studio engagements for businesses that need more than a template, plus a fixed-price entry tier for local businesses.',
+    'We design and build production websites and show you the working site before you pay. Studio projects, plus fixed-price sites for local businesses.',
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.NODE_ENV === 'production' ? PRODUCTION_URL : 'http://localhost:3000'),

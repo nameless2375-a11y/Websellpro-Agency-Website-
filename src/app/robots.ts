@@ -14,6 +14,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ['/api/', '/thank-you'],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
   }
 }

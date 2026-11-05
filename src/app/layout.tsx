@@ -33,7 +33,8 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    // Kept under 60 characters so Google does not truncate the home title in results.
+    default: `${siteConfig.name} — A web studio for businesses beyond templates`,
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
