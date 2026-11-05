@@ -4,9 +4,12 @@ import Image from 'next/image'
 import CTABlock from '@/components/primitives/CTABlock'
 import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
+import BeforeAfter from '@/components/work/BeforeAfter'
 import DemoViewer from '@/components/work/DemoViewer'
 import { Button, Eyebrow, Heading, Section, Text, TextLink } from '@/components/primitives'
 import { DEMOS, EVIDENCE, PRODUCTION_RECORD } from '@/lib/content'
+import JsonLd from '@/components/layout/JsonLd'
+import { breadcrumb } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Work',
@@ -17,6 +20,7 @@ export const metadata: Metadata = pageMeta(
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={breadcrumb('Work', '/work')} />
       <PageHeader
         eyebrow="Work"
         heading="A different site for each kind of business."
@@ -34,6 +38,31 @@ export default function WorkPage() {
           </p>
         </div>
       </section>
+
+      {/* The premise, shown once: what a business with only a listing has, against
+          what we build. Fictional business, both halves — see BeforeAfter. */}
+      <Section>
+        <Eyebrow>The difference</Eyebrow>
+        <Heading level={2} size="m" className="mt-5">
+          From a listing to a website.
+        </Heading>
+        <Text size="lead" className="mt-6">
+          Drag across the frame. On the left, a business that only exists as a map listing; on the
+          right, the site we built for it before anyone asked for money.
+        </Text>
+        <div className="reveal-media mt-12">
+          <BeforeAfter
+            name={DEMOS[0].name}
+            afterDesktop={DEMOS[0].desktop}
+            afterMobile={DEMOS[0].mobile}
+            afterAlt="The finished Kettle & Kiln café website: a large ink-brown serif headline with one word in tomato red, beside a close-up photograph of roasted coffee beans"
+          />
+        </div>
+        <p className="measure mt-4 text-small text-ink-muted">
+          Illustrative: a fictional café, not a client. The left half is a plain mock-up of a
+          listing-only presence, not a screenshot of any real business.
+        </p>
+      </Section>
 
       {/* The range at a glance: one card per category, each linking to its
           detail row. The breadth is the point, so it comes before the depth. */}
@@ -69,7 +98,7 @@ export default function WorkPage() {
                 </span>
                 <span className="mt-2 block text-small text-ink-muted">{demo.kind}</span>
               </a>
-              <TextLink href={demo.url} className="mt-3 inline-block">
+              <TextLink href={demo.url} className="mt-1">
                 Open the live site ↗
               </TextLink>
             </Reveal>
@@ -113,7 +142,7 @@ export default function WorkPage() {
                 ))}
               </dl>
 
-              <Button href={demo.url} className="mt-8">
+              <Button href={demo.url} site={demo.slug} className="mt-8">
                 Open the live site
               </Button>
               <p className="mt-3 break-all text-small text-ink-muted">{demo.url.replace('https://', '')}</p>

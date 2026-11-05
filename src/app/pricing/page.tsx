@@ -6,6 +6,8 @@ import Reveal from '@/components/primitives/Reveal'
 import EngagementCard from '@/components/pricing/EngagementCard'
 import { Eyebrow, Heading, Section, Text } from '@/components/primitives'
 import { ENGAGEMENTS, QUESTIONS } from '@/lib/content'
+import JsonLd from '@/components/layout/JsonLd'
+import { breadcrumb, faqPage } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Pricing',
@@ -16,6 +18,8 @@ export const metadata: Metadata = pageMeta(
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={breadcrumb('Pricing', '/pricing')} />
+      <JsonLd data={faqPage(QUESTIONS)} />
       <PageHeader
         eyebrow="Pricing"
         heading="One price for a local site. One payment rule."

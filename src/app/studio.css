@@ -1,0 +1,531 @@
+/* =========================================================================
+   Studio theme — the 3D home page.
+   Dark room, one mint light. The paper system in globals.css is untouched and
+   still serves every inner page; everything here is scoped under .studio or a
+   .s-* / .scene-* class so it cannot leak.
+   ========================================================================= */
+
+.studio {
+  background: var(--color-void);
+  color: var(--color-studio-ink);
+}
+
+.studio :focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+.studio ::selection {
+  background: var(--color-mint);
+  color: var(--color-void);
+}
+
+.studio h1,
+.studio h2,
+.studio h3,
+.studio h4 {
+  color: var(--color-studio-ink);
+}
+
+/* ---- Type helpers ---------------------------------------------------- */
+
+.s-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mint);
+}
+
+.s-muted {
+  color: var(--color-studio-muted);
+}
+
+.s-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.s-em {
+  font-style: italic;
+  color: var(--color-mint);
+}
+
+/* ---- Buttons --------------------------------------------------------- */
+
+.s-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--duration-micro) var(--ease-out-quint),
+    background-color var(--duration-micro),
+    border-color var(--duration-micro),
+    box-shadow var(--duration-micro);
+}
+
+.s-btn--primary {
+  background: var(--color-mint);
+  color: var(--color-void);
+  border: 1px solid var(--color-mint);
+  box-shadow: 0 0 0 0 rgba(79, 216, 160, 0);
+}
+
+.s-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 34px -8px rgba(79, 216, 160, 0.55);
+}
+
+.s-btn--ghost {
+  background: rgba(238, 244, 240, 0.04);
+  color: var(--color-studio-ink);
+  border: 1px solid var(--color-void-line);
+}
+
+.s-btn--ghost:hover {
+  border-color: var(--color-mint);
+  background: rgba(79, 216, 160, 0.08);
+}
+
+.s-btn:disabled,
+.s-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- Glass panels ----------------------------------------------------- */
+
+.s-glass {
+  background: linear-gradient(180deg, rgba(20, 31, 27, 0.72), rgba(12, 19, 16, 0.72));
+  border: 1px solid var(--color-void-line);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ---- Hero room -------------------------------------------------------- */
+
+.hero-room {
+  background:
+    radial-gradient(60rem 38rem at 78% 18%, rgba(79, 216, 160, 0.16), transparent 62%),
+    radial-gradient(46rem 30rem at 8% 92%, rgba(31, 111, 82, 0.28), transparent 60%),
+    var(--color-void);
+}
+
+.hero-room::before {
+  /* Dot grid: depth cue and "blueprint" texture. Decorative, masked to fade toward the edges. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(168, 232, 206, 0.22) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 62% 40%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 62% 40%, #000 0%, transparent 72%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+[data-hero][data-hover='true'] {
+  cursor: pointer;
+}
+
+/* ---- Scene host / poster / canvas ------------------------------------ */
+
+.scene-poster {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s ease;
+}
+
+.scene-poster[data-faded='true'] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
+
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.scene-canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+.scene-canvas canvas {
+  display: block;
+}
+
+/* Flat stand-in for a scene: the same captures, no depth. Shown while 3D loads and when it cannot run. */
+.poster-stack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.poster-stack img {
+  position: absolute;
+  border-radius: 6px;
+  border: 1px solid var(--color-void-line);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  object-fit: cover;
+  object-position: top;
+}
+
+.poster-stack .p-main {
+  width: min(62%, 560px);
+  aspect-ratio: 16 / 10;
+  transform: translate(8%, 0);
+}
+
+.poster-stack .p-back-a {
+  width: min(34%, 300px);
+  aspect-ratio: 16 / 10;
+  transform: translate(-46%, -64%);
+  opacity: 0.8;
+}
+
+.poster-stack .p-back-b {
+  width: min(30%, 260px);
+  aspect-ratio: 16 / 10;
+  transform: translate(78%, -66%);
+  opacity: 0.7;
+}
+
+.poster-stack .p-phone {
+  width: min(15%, 130px);
+  aspect-ratio: 360 / 780;
+  transform: translate(-190%, 24%);
+}
+
+@media (max-width: 767px) {
+  .poster-stack .p-main {
+    width: 78%;
+    transform: translate(0, 4%);
+  }
+  .poster-stack .p-back-a {
+    width: 46%;
+    transform: translate(-30%, -64%);
+  }
+  .poster-stack .p-back-b {
+    display: none;
+  }
+  .poster-stack .p-phone {
+    width: 24%;
+    transform: translate(120%, 22%);
+  }
+}
+
+/* ---- Accordion rows (services) --------------------------------------- */
+
+.s-row {
+  border-top: 1px solid var(--color-void-line);
+}
+
+.s-row:last-child {
+  border-bottom: 1px solid var(--color-void-line);
+}
+
+.s-row__btn {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  text-align: left;
+  color: var(--color-studio-ink);
+  cursor: pointer;
+}
+
+.s-row__btn:hover .s-row__title {
+  color: var(--color-mint);
+}
+
+.s-row__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out-quint);
+}
+
+.s-row[data-open='true'] .s-row__body {
+  grid-template-rows: 1fr;
+}
+
+.s-row__body > div {
+  overflow: hidden;
+}
+
+/* ---- Step / project chips -------------------------------------------- */
+
+.s-chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-void-line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--color-studio-ink);
+  cursor: pointer;
+  background: rgba(238, 244, 240, 0.03);
+  transition:
+    border-color var(--duration-micro),
+    background-color var(--duration-micro);
+}
+
+.s-chip:hover {
+  border-color: var(--color-mint);
+}
+
+.s-chip[aria-pressed='true'],
+.s-chip[aria-checked='true'] {
+  border-color: var(--color-mint);
+  background: rgba(79, 216, 160, 0.14);
+  color: var(--color-studio-ink);
+}
+
+/* ---- Form controls on dark ------------------------------------------- */
+
+.s-field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-void-line);
+  border-radius: var(--radius-md);
+  background: rgba(238, 244, 240, 0.05);
+  color: var(--color-studio-ink);
+  font-size: 1rem;
+}
+
+.s-field::placeholder {
+  color: rgba(226, 238, 231, 0.5);
+}
+
+.s-field:focus {
+  border-color: var(--color-mint);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 216, 160, 0.22);
+}
+
+.s-field[aria-invalid='true'] {
+  border-color: #ff9d85;
+}
+
+.s-error {
+  color: #ffb4a0;
+  font-size: 0.875rem;
+}
+
+/* ---- Studio navigation ------------------------------------------------ */
+
+.nav-studio {
+  /* Opaque: the nav sits above the hero, over the page's paper ground, so a translucent void would read as grey. */
+  background: var(--color-void) !important;
+  border-color: var(--color-void-line) !important;
+}
+
+.nav-studio a,
+.nav-studio button {
+  color: var(--color-studio-ink);
+}
+
+/* ---- Motion preferences ----------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-poster,
+  .scene-canvas,
+  .s-btn,
+  .s-chip,
+  .s-row__body {
+    transition: none !important;
+  }
+  .s-btn--primary:hover {
+    transform: none;
+  }
+}
+
+/* ---- Single-image posters (services, process, portfolio fallbacks) ---- */
+
+.poster-stack .p-solo {
+  position: absolute;
+  width: min(78%, 620px);
+  aspect-ratio: 16 / 10;
+}
+
+.poster-stack .p-solo-phone {
+  position: absolute;
+  width: min(30%, 200px);
+  aspect-ratio: 360 / 780;
+}
+
+/* ---- Depth on hover for static cards (pointer devices only) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .s-lift {
+    transition:
+      transform 0.35s var(--ease-out-quint),
+      border-color 0.2s;
+  }
+  .s-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79, 216, 160, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-lift,
+  .s-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---- Studio nav details ----------------------------------------------- */
+
+.nav-studio .btn-v2 {
+  border-color: var(--color-void-line);
+  color: var(--color-studio-ink);
+}
+
+.nav-studio .btn-v2:hover {
+  border-color: var(--color-mint);
+  background: rgba(79, 216, 160, 0.1);
+}
+
+.nav-studio nav a:not(.btn-v2) {
+  color: var(--color-studio-muted);
+}
+
+.nav-studio nav a[aria-current='page'],
+.nav-studio nav a:not(.btn-v2):hover {
+  color: var(--color-studio-ink);
+}
+
+.nav-studio-sheet {
+  background: var(--color-void) !important;
+}
+
+.nav-studio-sheet a {
+  color: var(--color-studio-ink);
+  border-color: var(--color-void-line);
+}
+
+/* ---- Footer follows the dark room on the home page only ---------------- */
+
+body:has([data-studio-page]) footer {
+  background: var(--color-void);
+  border-color: var(--color-void-line);
+}
+
+body:has([data-studio-page]) footer a,
+body:has([data-studio-page]) footer p,
+body:has([data-studio-page]) footer li {
+  color: var(--color-studio-muted);
+}
+
+body:has([data-studio-page]) footer a:hover {
+  color: var(--color-mint);
+}
+
+body:has([data-studio-page]) footer .font-display {
+  color: var(--color-studio-ink);
+}
+
+/* ---- Phones: no backdrop blur. It repaints the blurred area on every scroll frame, which is what
+   makes a page with many glass cards stutter on mid-range Android; a solid fill reads the same. ---- */
+@media (max-width: 767px), (pointer: coarse) {
+  .s-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #0f1714;
+  }
+}
+
+/* ---- Hero poster (flat stand-in for the 3D scene): three pieces that never overlap each other or the copy ---- */
+.poster-stack.poster-hero {
+  display: block;
+}
+
+.poster-hero img {
+  position: absolute;
+  transform: none;
+}
+
+.poster-hero .p-back-a {
+  right: 14%;
+  top: 9%;
+  width: 28%;
+  opacity: 0.9;
+}
+
+.poster-hero .p-main {
+  right: 14%;
+  top: 34%;
+  width: 42%;
+}
+
+.poster-hero .p-phone {
+  right: 4%;
+  top: 40%;
+  width: 7.5%;
+}
+
+@media (max-width: 767px) {
+  .poster-hero .p-back-a {
+    display: none;
+  }
+  .poster-hero .p-main {
+    left: 8%;
+    right: auto;
+    top: 5%;
+    width: 84%;
+  }
+  .poster-hero .p-phone {
+    left: auto;
+    right: 10%;
+    top: 55%;
+    width: 22%;
+  }
+}
+
+/* ---- Native <select> lists: the popup is drawn by the browser, so give its options real colours ---- */
+.s-field {
+  color-scheme: dark;
+}
+
+select.s-field option {
+  background-color: #0f1714;
+  color: #eef4f0;
+}
+
+/* Compact chips (hero panel): four fit on one row, so the panel does not grow and cover the buttons */
+.s-chip--sm {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.82rem;
+}

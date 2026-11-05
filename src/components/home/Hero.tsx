@@ -1,4 +1,5 @@
 import { Button, TextLink } from '@/components/primitives'
+import HeroDepth from '@/components/home/HeroDepth'
 
 /**
  * Beat 1 — Attention.
@@ -26,7 +27,10 @@ import { Button, TextLink } from '@/components/primitives'
  *
  * The entrance runs on the document timeline in reading order — nav,
  * eyebrow, headline, copy, actions, capture, caption — and settles inside
- * one second. No parallax, no mouse tilt, no loop.
+ * one second. No loop. Since the 2026-11 production pass (founder brief for a more
+ * interactive hero) a mouse-driven desktop also gets <HeroDepth>: a few degrees of
+ * pointer tilt and a phone view floating in front. Touch, narrow and reduced-motion
+ * visitors get exactly the flat hero described above.
  */
 export default function Hero() {
   return (
@@ -61,6 +65,7 @@ export default function Hero() {
         </div>
 
         <figure className="group mt-14 md:mt-20">
+          <HeroDepth phoneSrc="/work/kettle-and-kiln-mobile.webp">
           <div className="enter-media media-frame relative aspect-[390/470] overflow-hidden rounded-md bg-paper-sunken sm:aspect-[16/10]">
             <picture>
               <source media="(min-width: 768px)" srcSet="/work/kettle-and-kiln-desktop.webp" />
@@ -73,6 +78,7 @@ export default function Hero() {
               />
             </picture>
           </div>
+          </HeroDepth>
           <figcaption className="media-caption enter enter-6 mt-4 text-small text-ink-muted">
             Kettle &amp; Kiln, one of ten live sites we built for fictional businesses — each with its
             own design system.

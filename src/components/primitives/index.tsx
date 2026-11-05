@@ -153,13 +153,18 @@ export function Button({
   href,
   variant = 'solid',
   className,
+  site,
   ...rest
 }: {
   children: ReactNode
   href: string
   variant?: keyof typeof buttonVariant
   className?: string
+  /** Portfolio slug; makes a click report as portfolio_open instead of cta_click. */
+  site?: string
 } & Omit<ComponentProps<typeof Link>, 'href' | 'className'>) {
+  // Read by the delegated click tracker in Analytics: label and slug only, never user data.
+  const track = { 'data-cta': typeof children === 'string' ? children : undefined, 'data-site': site }
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')
   const classes = cn(buttonBase, buttonVariant[variant], className)
   // The primary action carries a small arrow that steps forward on hover.
@@ -176,14 +181,14 @@ export function Button({
 
   if (isExternal) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} className={classes} {...track}>
         {label}
       </a>
     )
   }
 
   return (
-    <Link href={href} className={classes} {...rest}>
+    <Link href={href} className={classes} {...track} {...rest}>
       {label}
     </Link>
   )
@@ -203,7 +208,7 @@ export function TextLink({
 }) {
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')
   const classes = cn(
-    'text-small font-medium underline decoration-1 underline-offset-4 transition-colors duration-[160ms] motion-reduce:transition-none',
+    'inline-flex min-h-11 items-center text-small font-medium underline decoration-1 underline-offset-4 transition-colors duration-[160ms] motion-reduce:transition-none',
     tone === 'peak'
       ? 'text-peak-ink decoration-peak-rule hover:decoration-peak-ink'
       : 'text-accent decoration-accent/40 hover:decoration-accent',
@@ -212,14 +217,14 @@ export function TextLink({
 
   if (isExternal) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} className={classes} data-cta={typeof children === 'string' ? children : undefined}>
         {children}
       </a>
     )
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} data-cta={typeof children === 'string' ? children : undefined}>
       {children}
     </Link>
   )

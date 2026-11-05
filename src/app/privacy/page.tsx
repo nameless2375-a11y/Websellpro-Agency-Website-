@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       clauses={[
         {
           heading: 'What we collect',
-          body: 'Only what you give us: your name, email address, business name and message when you use the contact form or write to us directly. There is no account to create and nothing is collected in the background.',
+          body: 'What you give us: your name, email address, business name, phone or WhatsApp number, type of business, the service you are interested in, and your message, when you use the contact form or write to us directly. With the form we also keep a reference number, the page you first arrived on, the website that sent you (its host name only) and any campaign tags in the link you followed, so we know which of our channels is working. There is no account to create. We ask you to tick a box agreeing to us using these details to reply; that agreement is stored with the enquiry.',
         },
         {
           heading: 'Why we use it',

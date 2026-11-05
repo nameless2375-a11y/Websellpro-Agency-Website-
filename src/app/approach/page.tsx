@@ -5,6 +5,8 @@ import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
 import { Eyebrow, Heading, Section, Text } from '@/components/primitives'
 import { EXCLUSIONS, MECHANISM, PROCESS } from '@/lib/content'
+import JsonLd from '@/components/layout/JsonLd'
+import { breadcrumb } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Approach',
@@ -15,6 +17,7 @@ export const metadata: Metadata = pageMeta(
 export default function ApproachPage() {
   return (
     <>
+      <JsonLd data={breadcrumb('Approach', '/approach')} />
       <PageHeader
         eyebrow="Approach"
         heading="We would rather prove it than promise it."

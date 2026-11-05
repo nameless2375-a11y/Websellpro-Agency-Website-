@@ -22,6 +22,9 @@ const links = [
 export default function Navigation() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  // The home page is the dark 3D studio; its nav is dark glass and "Start a project" scrolls to the enquiry journey.
+  const studio = pathname === '/'
+  const startHref = studio ? '#start' : '/contact'
   const toggleRef = useRef<HTMLButtonElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
 
@@ -69,11 +72,11 @@ export default function Navigation() {
   }, [open])
 
   return (
-    <header className="enter-nav sticky top-0 z-50 border-b border-rule bg-paper">
+    <header className={cn('enter-nav sticky top-0 z-50 border-b border-rule bg-paper', studio && 'nav-studio')}>
       <div className="container-v2 flex h-[4.5rem] items-center justify-between py-4">
         <Link
           href="/"
-          className="font-display text-display-m leading-none text-ink"
+          className="inline-flex min-h-11 items-center font-display text-display-m leading-none text-ink"
           aria-label="WebSellPro, home"
         >
           WebSellPro
@@ -99,7 +102,8 @@ export default function Navigation() {
             )
           })}
           <Link
-            href="/contact"
+            href={startHref}
+            data-cta="Start a project (header)"
             className="btn-v2 inline-flex min-h-10 items-center rounded-md border border-rule-strong px-4 text-small font-medium text-ink transition-[background-color,border-color,transform] duration-[160ms] hover:border-ink hover:bg-accent-wash motion-reduce:transition-none"
           >
             Start a project
@@ -108,8 +112,9 @@ export default function Navigation() {
 
         <div className="flex items-center gap-2 md:hidden">
           <Link
-            href="/contact"
-            className="btn-v2 inline-flex min-h-10 items-center whitespace-nowrap rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-[background-color,border-color,transform] duration-[160ms] hover:border-ink hover:bg-accent-wash motion-reduce:transition-none"
+            href={startHref}
+            data-cta="Start a project (header)"
+            className="btn-v2 inline-flex min-h-11 items-center whitespace-nowrap rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-[background-color,border-color,transform] duration-[160ms] hover:border-ink hover:bg-accent-wash motion-reduce:transition-none"
           >
             Start a project
           </Link>
@@ -133,20 +138,23 @@ export default function Navigation() {
         <div
           id="mobile-nav"
           ref={sheetRef}
-          className="fixed inset-0 top-[4.5rem] z-50 bg-paper md:hidden"
+          className={cn('fixed inset-0 top-[4.5rem] z-50 bg-paper md:hidden', studio && 'nav-studio-sheet')}
         >
           <nav className="container-v2 flex flex-col py-8" aria-label="Primary, mobile">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => setOpen(false)}
                 className="border-b border-rule py-5 font-display text-display-m text-ink"
               >
                 {link.label}
               </Link>
             ))}
             <Link
-              href="/contact"
+              href={startHref}
+              onClick={() => setOpen(false)}
+              data-cta="Start a project (menu)"
               className="btn-v2 mt-8 inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-6 text-small font-medium text-paper transition-[background-color,transform] duration-[160ms] hover:bg-accent-hover motion-reduce:transition-none"
             >
               Start a project

@@ -5,6 +5,8 @@ import PageHeader from '@/components/primitives/PageHeader'
 import Reveal from '@/components/primitives/Reveal'
 import { Eyebrow, Heading, Section, Text, TextLink } from '@/components/primitives'
 import { CAPABILITIES, SERVICES } from '@/lib/content'
+import JsonLd from '@/components/layout/JsonLd'
+import { breadcrumb, servicesGraph } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Services',
@@ -25,6 +27,8 @@ const INDUSTRIES = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumb('Services', '/services')} />
+      <JsonLd data={servicesGraph(SERVICES)} />
       <PageHeader
         eyebrow="Services"
         heading="Three kinds of work, and what each one actually involves."

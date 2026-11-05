@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/meta'
 import ContactForm from '@/components/contact/ContactForm'
+import EnquiryJourney from '@/components/studio/EnquiryJourney'
 import PageHeader from '@/components/primitives/PageHeader'
 import { Eyebrow, Section, Text } from '@/components/primitives'
 import { siteConfig } from '@/lib/site'
+import JsonLd from '@/components/layout/JsonLd'
+import { breadcrumb } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Contact',
@@ -14,6 +17,7 @@ export const metadata: Metadata = pageMeta(
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumb('Contact', '/contact')} />
       <PageHeader
         eyebrow="Contact"
         heading="Tell us what the site has to do."
@@ -23,7 +27,17 @@ export default function ContactPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <ContactForm />
+            {/* WhatsApp-first guided enquiry. Dark card on the paper page: it is the same component as the home page. */}
+            <div>
+              <EnquiryJourney
+                contact={{
+                  whatsappNumber: siteConfig.contact.whatsappNumber,
+                  email: siteConfig.contact.email,
+                  phone: siteConfig.contact.phone,
+                  phoneHref: siteConfig.contact.phoneHref,
+                }}
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9">
@@ -68,6 +82,19 @@ export default function ContactPage() {
               We reply in our own words, usually within a working day. There is no automated
               sequence waiting on the other side of this form.
             </Text>
+          </div>
+        </div>
+      </Section>
+
+      {/* The written form and its backend (/api/contact) are unchanged and stay available for anyone who prefers it. */}
+      <Section tone="sunken">
+        <div id="form" className="max-w-3xl">
+          <Eyebrow>Prefer a written form?</Eyebrow>
+          <Text muted size="small" className="mt-3">
+            The form below goes to our enquiries sheet instead of opening WhatsApp. Either route reaches us.
+          </Text>
+          <div className="mt-8">
+            <ContactForm />
           </div>
         </div>
       </Section>

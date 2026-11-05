@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHeader from '@/components/primitives/PageHeader'
 import { Section, Text, TextLink } from '@/components/primitives'
 import { siteConfig } from '@/lib/site'
+import ThankYouRef from '@/components/contact/ThankYouRef'
 
 // Reached only after a successful form submission: kept out of search and the sitemap.
 // A page view here is the "form submitted" key event in Google Analytics.
@@ -24,6 +25,7 @@ export default function ThankYouPage() {
           If it is urgent, call or WhatsApp {siteConfig.contact.phone}. In the meantime, the ten
           sites on our work page are the best preview of what we would build for you.
         </Text>
+        <ThankYouRef />
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           <TextLink href="/work">See the work</TextLink>
           <TextLink href="/">Back to the homepage</TextLink>
