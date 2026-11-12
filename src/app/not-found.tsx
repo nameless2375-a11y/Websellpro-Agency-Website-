@@ -1,4 +1,12 @@
+import type { Metadata } from 'next'
 import { Button, Eyebrow, Heading, Text } from '@/components/primitives'
+
+// A 404 must not inherit the root layout's `index, follow` + home title: give it its
+// own title and tell crawlers to skip it (Next also sets the 404 status code itself).
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: { index: false, follow: false },
+}
 
 export default function NotFound() {
   return (

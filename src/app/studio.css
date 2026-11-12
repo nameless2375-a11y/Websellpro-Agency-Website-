@@ -525,7 +525,8 @@ select.s-field option {
 
 /* Compact chips (hero panel): four fit on one row, so the panel does not grow and cover the buttons */
 .s-chip--sm {
-  min-height: 2.5rem;
+  /* 44px, not 2.5rem: the hero chips are touch targets and the project holds them to 44. */
+  min-height: 2.75rem;
   padding: 0.3rem 0.85rem;
   font-size: 0.82rem;
 }

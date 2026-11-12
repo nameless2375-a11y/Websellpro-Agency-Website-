@@ -243,13 +243,7 @@ export default function ContactForm() {
       </div>
 
       <div className="flex items-start gap-3">
-        <input
-          id="consent"
-          name="consent"
-          type="checkbox"
-          required
-          className="mt-0.5 size-6 shrink-0 accent-[var(--color-accent)]"
-        />
+        <input id="consent" name="consent" type="checkbox" required className="consent-check" />
         <label htmlFor="consent" className="min-h-6 text-small text-ink-body">
           I agree that WebSellPro may use these details to reply to this enquiry. See the{' '}
           <Link href="/privacy" className="text-accent underline underline-offset-4">

@@ -1,0 +1,8 @@
+# Build-script approvals for pnpm 12 (the "pnpm" field in package.json is ignored
+# since pnpm 10, so approvals live here). sharp (Next image optimisation) and
+# unrs-resolver (eslint import resolver) ship install scripts; with strictDepBuilds
+# on, skipping them fails every `pnpm install` / `pnpm build` with
+# ERR_PNPM_IGNORED_BUILDS. Both packages are trusted, widely-used dependencies.
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

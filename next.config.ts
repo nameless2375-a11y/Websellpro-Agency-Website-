@@ -35,6 +35,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Next infers the workspace root by walking up to the nearest lockfile, which from
+  // this repo resolves to the parent Business/ folder (it holds a package-lock.json).
+  // Pin tracing to this directory so the build only ever traces files of this app.
+  outputFileTracingRoot: __dirname,
   images: {
     formats: ['image/avif', 'image/webp'],
   },

@@ -38,7 +38,7 @@ export default function Footer() {
                 <li key={page.href}>
                   <Link
                     href={page.href}
-                    className="inline-flex min-h-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0"
+                    className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0 md:min-w-0"
                   >
                     {page.label}
                   </Link>
@@ -53,7 +53,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex min-h-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0"
+                  className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0 md:min-w-0"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -61,7 +61,7 @@ export default function Footer() {
               <li>
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="inline-flex min-h-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0"
+                  className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0 md:min-w-0"
                 >
                   {siteConfig.contact.phone}
                 </a>
@@ -71,7 +71,7 @@ export default function Footer() {
                   href={siteConfig.links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0"
+                  className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0 md:min-w-0"
                 >
                   Instagram {siteConfig.links.instagramHandle}
                 </a>
@@ -90,7 +90,7 @@ export default function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center text-small text-ink-muted transition-colors duration-[160ms] hover:text-ink motion-reduce:transition-none md:min-h-0"
+                  className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-muted transition-colors duration-[160ms] hover:text-ink motion-reduce:transition-none md:min-h-0 md:min-w-0"
                 >
                   {item.label}
                 </Link>

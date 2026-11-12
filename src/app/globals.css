@@ -720,6 +720,32 @@
   .text-pretty-v2 {
     text-wrap: pretty;
   }
+
+  /* --- Consent checkbox (contact form) ---------------------------------
+     The native control scales its graphic to the element box, so padding
+     cannot enlarge the tap target without enlarging the visual (verified:
+     box-content + p-2.5 still measures 24x24). Draw it instead — a 24px
+     box at the original position, in the same colours as the form fields
+     (rule border, paper-raised fill, accent when checked), inside a 44x44
+     target. The negative right margin keeps the label exactly where the
+     24px box left it. The global :focus-visible rule supplies the ring. */
+  .consent-check {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 -1.25rem 0 0;
+    border: 0;
+    padding: 0;
+    flex-shrink: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: 0 2px;
+    background-size: 24px 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='5' fill='%230f1714' stroke='%231d2a25' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
+  .consent-check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='5' fill='%234fd8a0'/%3E%3Cpath d='M5.5 12.5l4.5 4.5 8.5-9.5' fill='none' stroke='%23090e0c' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
 }
 
 /* Orientation motion only. Everything resolves to its final state when the
