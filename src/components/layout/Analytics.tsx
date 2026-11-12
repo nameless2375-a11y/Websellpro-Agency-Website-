@@ -105,16 +105,19 @@ export default function Analytics() {
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       )}
       {consent === null && (
-        <div role="region" aria-label="Analytics consent" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-md border border-rule bg-paper-raised p-5 shadow-sm sm:inset-x-auto sm:right-5 sm:bottom-5">
-          <p className="text-small text-ink-body">
-            May we count your visit with Google Analytics? It helps us see which pages are useful.
-            No ads, and nothing is sold. <Link href="/privacy" className="text-accent underline underline-offset-4">Privacy</Link>
+        // Compact on phones (about 15 percent of a 390x844 screen, was 20): tighter padding, the one explanatory
+        // sentence drops below `sm` (what is counted, by whom, and the privacy link all stay), and the two buttons
+        // share the row at equal size. The bottom offset respects the iPhone home-indicator inset.
+        <div role="region" aria-label="Analytics consent" className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-xl rounded-md border border-rule bg-paper-raised p-3.5 shadow-sm sm:inset-x-auto sm:right-5 sm:bottom-5 sm:p-5">
+          <p className="text-[0.875rem] leading-snug text-ink-body sm:text-small sm:leading-normal">
+            May we count your visit with Google Analytics?<span className="hidden sm:inline"> It helps us see which pages are useful.</span>{' '}
+            No ads, and nothing is sold. <Link href="/privacy" className="-my-3.5 inline-block py-3.5 text-accent underline underline-offset-4">Privacy</Link>
           </p>
-          <div className="mt-4 flex gap-3">
-            <button type="button" onClick={() => choose('granted')} className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-small font-medium text-paper hover:bg-accent-hover">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:gap-3">
+            <button type="button" onClick={() => choose('granted')} className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-4 text-small font-medium text-paper hover:bg-accent-hover">
               Accept
             </button>
-            <button type="button" onClick={() => choose('denied')} className="inline-flex min-h-11 items-center rounded-md border border-rule px-4 text-small font-medium text-ink hover:border-ink">
+            <button type="button" onClick={() => choose('denied')} className="inline-flex min-h-11 items-center justify-center rounded-md border border-rule-strong px-4 text-small font-medium text-ink hover:border-ink">
               Decline
             </button>
           </div>

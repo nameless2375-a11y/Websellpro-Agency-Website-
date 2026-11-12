@@ -30,6 +30,7 @@ export default function ContactPage() {
             {/* WhatsApp-first guided enquiry. Dark card on the paper page: it is the same component as the home page. */}
             <div>
               <EnquiryJourney
+                headingLevel={2}
                 contact={{
                   whatsappNumber: siteConfig.contact.whatsappNumber,
                   email: siteConfig.contact.email,

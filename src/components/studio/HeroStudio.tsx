@@ -112,10 +112,10 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
         </p>
 
         <div className="enter enter-4 relative z-10 order-2 flex flex-wrap gap-3 px-6 pt-6 md:order-none md:mt-9 md:max-w-[36rem] md:p-0">
-          <a href="#start" className="s-btn s-btn--primary">
+          <a href="#start" data-cta="Start your project (hero)" className="s-btn s-btn--primary">
             Start your project <span aria-hidden="true">→</span>
           </a>
-          <a href="#work" className="s-btn s-btn--ghost">
+          <a href="#work" data-cta="Explore our work (hero)" className="s-btn s-btn--ghost">
             Explore our work
           </a>
         </div>
@@ -148,7 +148,7 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
             <p className="font-display text-[1.45rem] leading-tight text-studio-ink">{selected === null ? 'Move around the room. Pick a window.' : current.name}</p>
             {selected !== null && (
-              <a href={current.url} target="_blank" rel="noopener noreferrer" className="s-label inline-flex min-h-11 items-center gap-2 underline underline-offset-4" aria-label={`Open the live site: ${current.host}`}>
+              <a href={current.url} data-site={current.slug} target="_blank" rel="noopener noreferrer" className="s-label inline-flex min-h-11 items-center gap-2 underline underline-offset-4" aria-label={`Open the live site: ${current.host}`}>
                 Open the live site <span aria-hidden="true">↗</span>
               </a>
             )}

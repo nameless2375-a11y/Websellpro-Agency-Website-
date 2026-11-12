@@ -8,22 +8,6 @@ import WhyStudio from '@/components/studio/WhyStudio'
 import { DEMOS, PROCESS, SERVICES } from '@/lib/content'
 import { siteConfig } from '@/lib/site'
 
-/** Organization structured data. Only facts that exist in siteConfig (unchanged from the previous home page). */
-const organizationLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  email: siteConfig.contact.email,
-  telephone: siteConfig.contact.phone,
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: 'Gujarat',
-    addressCountry: 'IN',
-  },
-  sameAs: [siteConfig.links.instagram],
-}
-
 /** The windows in the hero scene: four of the ten live demo sites, in their composition order. */
 const HERO_DEMOS: StudioDemo[] = ['kettle-and-kiln', 'thali-house', 'sahaj-clinic', 'rep-house'].map((slug) => {
   const d = DEMOS.find((demo) => demo.slug === slug)!
@@ -54,11 +38,6 @@ const PROJECTS: StudioProject[] = DEMOS.map((d) => ({
 export default function Home() {
   return (
     <div className="studio" data-studio-page>
-      <script
-        type="application/ld+json"
-        // `<` escaped so no string value can close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, '\\u003c') }}
-      />
       <HeroStudio items={HERO_DEMOS} />
       <ServicesStudio services={SERVICES} />
       <ProcessStudio steps={PROCESS} />

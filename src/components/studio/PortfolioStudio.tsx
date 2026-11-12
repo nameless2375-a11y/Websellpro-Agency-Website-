@@ -167,7 +167,7 @@ export default function PortfolioStudio({ projects }: { projects: readonly Studi
                 </div>
               ))}
             </dl>
-            <a href={current.url} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--primary mt-6 w-full">
+            <a href={current.url} data-site={current.slug} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--primary mt-6 w-full">
               Open the live site <span aria-hidden="true">↗</span>
             </a>
           </article>

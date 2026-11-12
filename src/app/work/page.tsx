@@ -107,7 +107,7 @@ export default function WorkPage() {
       </Section>
 
       {DEMOS.map((demo, i) => (
-        <Section key={demo.slug} id={demo.slug} tone={i % 2 === 0 ? 'sunken' : 'paper'}>
+        <Section key={demo.slug} id={demo.slug} tone={i % 2 === 0 ? 'sunken' : 'paper'} className="work-detail">
           <div className="group grid gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Alternate which side the copy sits on — the page should not
                 settle into a single rhythm across consecutive demos.

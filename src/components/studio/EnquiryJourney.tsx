@@ -28,7 +28,8 @@ export type Contact = { whatsappNumber: string; email: string; phone: string; ph
  * link was clicked, with the page path). It is not a lead integration: a chat started this way
  * does not reach the Google Sheet behind /api/contact.
  */
-export default function EnquiryJourney({ contact }: { contact: Contact }) {
+export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact: Contact; /** Level of the step titles: 3 under a section h2 (home), 2 directly under a page h1 (/contact). */ headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const uid = useId()
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState<EnquiryDraft>(EMPTY_DRAFT)
@@ -98,9 +99,9 @@ export default function EnquiryJourney({ contact }: { contact: Contact }) {
 
       {step === 0 && (
         <div>
-          <h3 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
+          <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             What do you need?
-          </h3>
+          </Heading>
           <div role="radiogroup" aria-label="Service" className="mt-6 grid gap-3 sm:grid-cols-2">
             {SERVICE_OPTIONS.map((o) => (
               <button
@@ -122,9 +123,9 @@ export default function EnquiryJourney({ contact }: { contact: Contact }) {
 
       {step === 1 && (
         <div>
-          <h3 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
+          <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             Tell us about the business.
-          </h3>
+          </Heading>
           <div className="mt-6 grid gap-5">
             <div>
               <label htmlFor={fieldId('biz')} className="mb-2 block text-sm text-studio-ink">Business name</label>
@@ -154,9 +155,9 @@ export default function EnquiryJourney({ contact }: { contact: Contact }) {
 
       {step === 2 && (
         <div>
-          <h3 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
+          <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             What should the site do?
-          </h3>
+          </Heading>
           <div className="mt-6 grid gap-5">
             <div>
               <label htmlFor={fieldId('need')} className="mb-1 block text-sm text-studio-ink">What does the customer need?</label>
@@ -189,9 +190,9 @@ export default function EnquiryJourney({ contact }: { contact: Contact }) {
 
       {step === 3 && (
         <div>
-          <h3 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
+          <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             Your message is ready.
-          </h3>
+          </Heading>
           <p className="s-muted mt-2 text-[0.95rem]">
             This opens WhatsApp with the message below already written. <strong className="font-medium text-studio-ink">Nothing is sent until you press Send inside WhatsApp</strong>, and you can edit it there first.
           </p>
