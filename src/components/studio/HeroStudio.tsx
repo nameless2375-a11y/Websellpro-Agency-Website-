@@ -87,12 +87,12 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
       data-hover={hovering}
       data-selected={selected ?? ''}
       aria-labelledby="hero-title"
-      className="hero-room relative isolate flex flex-col overflow-clip md:block md:min-h-[max(calc(100svh-4.5rem),46rem)]"
+      className="hero-room relative isolate flex flex-col overflow-clip md:block md:min-h-[max(calc(60svh-4.5rem),40rem)]"
     >
       {/* Copy. On phones its three pieces are separate flex items so the order can be headline, buttons,
           3D scene, then the paragraph (the scene is visible in the first screen, buttons never below it).
           On desktop they stack in one column over the scene. DOM order is the reading order. */}
-      <div className="contents md:relative md:z-10 md:mx-auto md:block md:w-full md:max-w-[1240px] md:px-10 md:pb-48 md:pt-24 lg:px-16">
+      <div className="contents md:relative md:z-10 md:mx-auto md:block md:w-full md:max-w-[1240px] md:px-10 md:pb-20 md:pt-16 lg:px-16">
         <div className="relative z-10 order-1 px-6 pt-10 md:order-none md:max-w-[36rem] md:p-0">
           <p className="s-label enter">Web studio · Gujarat, India</p>
 
@@ -142,7 +142,7 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
       </div>
 
       {/* Selection panel: says what the windows are, and is the keyboard route into the 3D scene. */}
-      <div className="container-v2 relative z-10 order-5 pb-12 md:absolute md:inset-x-0 md:bottom-10 md:pb-0">
+      <div className="container-v2 relative z-10 order-5 pb-12 md:absolute md:inset-x-0 md:bottom-3 md:pb-0">
         <div className="enter enter-5 s-glass max-w-[34rem] p-5" data-keep-selection>
           <p className="s-label">{selected === null ? 'Ten live sites, built for fictional businesses' : `${current.category} · ${current.kind}`}</p>
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
