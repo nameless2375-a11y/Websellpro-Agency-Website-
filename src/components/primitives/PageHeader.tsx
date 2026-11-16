@@ -12,7 +12,7 @@ export default function PageHeader({
   lead: string
 }) {
   return (
-    <section className="bg-paper pb-8 pt-16 md:pb-12 md:pt-24">
+    <section className="bg-paper pb-8 pt-12 md:pb-8 md:pt-16">
       <div className="container-v2">
         <Eyebrow>{eyebrow}</Eyebrow>
         <Heading level={1} size="xl" className="mt-6 max-w-4xl">

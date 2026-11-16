@@ -21,7 +21,7 @@ const legal = [
 export default function Footer() {
   return (
     <footer className="border-t border-rule bg-paper-sunken">
-      <div className="container-v2 py-16 md:py-20">
+      <div className="container-v2 py-16 md:py-24">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
             <p className="font-display text-display-m leading-none text-ink">WebSellPro</p>

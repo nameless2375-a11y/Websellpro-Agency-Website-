@@ -44,7 +44,7 @@ export default function Home() {
       <PortfolioStudio projects={PROJECTS} />
       <WhyStudio />
 
-      <section id="start" aria-labelledby="start-title" className="hero-room relative border-t border-void-line py-20 md:py-28">
+      <section id="start" aria-labelledby="start-title" className="hero-room relative border-t border-void-line py-16 md:py-24">
         <div className="container-v2 relative grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-5">
             <p className="s-label">Start your project</p>

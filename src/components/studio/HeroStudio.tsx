@@ -87,46 +87,14 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
       data-hover={hovering}
       data-selected={selected ?? ''}
       aria-labelledby="hero-title"
-      className="hero-room relative isolate flex flex-col overflow-clip md:block md:min-h-[max(calc(60svh-4.5rem),40rem)]"
+      className="hero-room relative isolate overflow-clip lg:min-h-[max(calc(60svh-4.5rem),40rem)]"
     >
-      {/* Copy. On phones its three pieces are separate flex items so the order can be headline, buttons,
-          3D scene, then the paragraph (the scene is visible in the first screen, buttons never below it).
-          On desktop they stack in one column over the scene. DOM order is the reading order. */}
-      <div className="contents md:relative md:z-10 md:mx-auto md:block md:w-full md:max-w-[1240px] md:px-10 md:pb-20 md:pt-16 lg:px-16">
-        <div className="relative z-10 order-1 px-6 pt-10 md:order-none md:max-w-[36rem] md:p-0">
-          <p className="s-label enter">Web studio · Gujarat, India</p>
-
-          <h1 id="hero-title" className="mt-4 font-display text-[clamp(2.6rem,4.5vw,4.7rem)] font-normal leading-[0.96] tracking-[-0.03em] text-studio-ink md:mt-5 [text-wrap:balance]">
-            <span className="line-mask line-mask-1">
-              <span>We build the website first.</span>
-            </span>
-            <span className="line-mask line-mask-2">
-              <span className="s-em">Then we show you.</span>
-            </span>
-          </h1>
-        </div>
-
-        <p className="enter enter-3 relative z-10 order-4 max-w-[30rem] px-6 pb-8 pt-2 text-[1.0625rem] leading-relaxed text-studio-muted md:order-none md:mt-6 md:p-0">
-          WebSellPro designs and builds production websites for businesses that have outgrown a template, and puts the
-          working site on a live URL for you to open on your own phone before anyone asks you for money.
-        </p>
-
-        <div className="enter enter-4 relative z-10 order-2 flex flex-wrap gap-3 px-6 pt-6 md:order-none md:mt-9 md:max-w-[36rem] md:p-0">
-          <a href="#start" data-cta="Start your project (hero)" className="s-btn s-btn--primary">
-            Start your project <span aria-hidden="true">→</span>
-          </a>
-          <a href="#work" data-cta="Explore our work (hero)" className="s-btn s-btn--ghost">
-            Explore our work
-          </a>
-        </div>
-      </div>
-
-      {/* The scene: behind the copy on desktop, its own block under the buttons on phones. */}
-      <div className="relative z-0 order-3 h-[52svh] min-h-[20rem] md:absolute md:inset-0 md:h-auto md:min-h-0">
+      {/* The scene: absolute full-width behind everything. */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <LazyScene
           label="hero"
           eager
-          className="absolute inset-0"
+          className="h-full w-full"
           Scene={HeroScene}
           fallback={<HeroPoster items={items} />}
           sceneProps={{
@@ -141,29 +109,68 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
         />
       </div>
 
-      {/* Selection panel: says what the windows are, and is the keyboard route into the 3D scene. */}
-      <div className="container-v2 relative z-10 order-5 pb-12 md:absolute md:inset-x-0 md:bottom-3 md:pb-0">
-        <div className="enter enter-5 s-glass max-w-[34rem] p-5" data-keep-selection>
-          <p className="s-label">{selected === null ? 'Ten live sites, built for fictional businesses' : `${current.category} · ${current.kind}`}</p>
-          <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
-            <p className="font-display text-[1.45rem] leading-tight text-studio-ink">{selected === null ? 'Move around the room. Pick a window.' : current.name}</p>
-            {selected !== null && (
-              <a href={current.url} data-site={current.slug} target="_blank" rel="noopener noreferrer" className="s-label inline-flex min-h-11 items-center gap-2 underline underline-offset-4" aria-label={`Open the live site: ${current.host}`}>
-                Open the live site <span aria-hidden="true">↗</span>
+      {/* Copy and panel: constrained to container-v2, centered. */}
+      <div className="container-v2 relative z-10 flex flex-col">
+        {/* Desktop: copy and scene placeholder side by side. Mobile: stacked in reading order. */}
+        <div className="grid gap-16 lg:grid-cols-12 lg:pt-16 lg:pb-20">
+          {/* Copy column */}
+          <div className="lg:col-span-5 lg:col-start-1">
+            <div className="relative z-10 pt-10 md:max-w-[36rem]">
+              <p className="s-label enter">Web studio · Gujarat, India</p>
+
+              <h1 id="hero-title" className="mt-4 font-display text-[clamp(2.6rem,4.5vw,4.7rem)] font-normal leading-[0.96] tracking-[-0.03em] text-studio-ink md:mt-5 [text-wrap:balance]">
+                <span className="line-mask line-mask-1">
+                  <span>We build the website first.</span>
+                </span>
+                <span className="line-mask line-mask-2">
+                  <span className="s-em">Then we show you.</span>
+                </span>
+              </h1>
+            </div>
+
+            <p className="enter enter-3 relative z-10 max-w-[30rem] pb-8 pt-2 text-[1.0625rem] leading-relaxed text-studio-muted md:mt-6">
+              WebSellPro designs and builds production websites for businesses that have outgrown a template, and puts the
+              working site on a live URL for you to open on your own phone before anyone asks you for money.
+            </p>
+
+            <div className="enter enter-4 relative z-10 flex flex-wrap gap-3 pt-6 md:mt-9 md:max-w-[36rem]">
+              <a href="#start" data-cta="Start your project (hero)" className="s-btn s-btn--primary">
+                Start your project <span aria-hidden="true">→</span>
               </a>
-            )}
+              <a href="#work" data-cta="Explore our work (hero)" className="s-btn s-btn--ghost">
+                Explore our work
+              </a>
+            </div>
           </div>
-          <p className="s-muted mt-1 text-sm md:sr-only">
-            {selected === null
-              ? 'Real, deployed websites, each with its own design system. Click one to bring it forward.'
-              : 'A complete working website, shown here on desktop and on a phone.'}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-2" role="group" aria-label="Browse the featured sites">
-            {items.map((item, i) => (
-              <button key={item.slug} type="button" className="s-chip s-chip--sm" aria-pressed={selected === i} onClick={() => setSelected(selected === i ? null : i)}>
-                {item.name}
-              </button>
-            ))}
+
+          {/* Scene placeholder column (visual balance on desktop) */}
+          <div className="lg:col-span-7 lg:col-start-6" aria-hidden="true" />
+        </div>
+
+        {/* Selection panel */}
+        <div className="relative z-10 pt-6 pb-12 lg:pb-0 lg:px-0">
+          <div className="enter enter-5 s-glass max-w-[34rem] p-5" data-keep-selection>
+            <p className="s-label">{selected === null ? 'Ten live sites, built for fictional businesses' : `${current.category} · ${current.kind}`}</p>
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
+              <p className="font-display text-[1.45rem] leading-tight text-studio-ink">{selected === null ? 'Move around the room. Pick a window.' : current.name}</p>
+              {selected !== null && (
+                <a href={current.url} data-site={current.slug} target="_blank" rel="noopener noreferrer" className="s-label inline-flex min-h-11 items-center gap-2 underline underline-offset-4" aria-label={`Open the live site: ${current.host}`}>
+                  Open the live site <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+            <p className="s-muted mt-1 text-sm md:sr-only">
+              {selected === null
+                ? 'Real, deployed websites, each with its own design system. Click one to bring it forward.'
+                : 'A complete working website, shown here on desktop and on a phone.'}
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2" role="group" aria-label="Browse the featured sites">
+              {items.map((item, i) => (
+                <button key={item.slug} type="button" className="s-chip s-chip--sm" aria-pressed={selected === i} onClick={() => setSelected(selected === i ? null : i)}>
+                  {item.name}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

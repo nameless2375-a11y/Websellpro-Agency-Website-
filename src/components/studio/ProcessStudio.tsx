@@ -33,7 +33,7 @@ export default function ProcessStudio({ steps }: { steps: readonly StudioStep[] 
   }, [])
 
   return (
-    <section id="process" aria-labelledby="process-title" className="relative border-t border-void-line bg-void py-20 md:py-28">
+    <section id="process" aria-labelledby="process-title" className="relative border-t border-void-line bg-void py-16 md:py-24">
       <div className="container-v2">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">

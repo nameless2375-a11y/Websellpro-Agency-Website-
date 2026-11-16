@@ -18,7 +18,7 @@ export default function ServicesStudio({ services }: { services: readonly Studio
   const [active, setActive] = useState(0)
 
   return (
-    <section id="services" aria-labelledby="services-title" className="relative bg-void py-20 md:py-28 mt-8">
+    <section id="services" aria-labelledby="services-title" className="relative bg-void py-16 md:py-24">
       <div className="container-v2">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">

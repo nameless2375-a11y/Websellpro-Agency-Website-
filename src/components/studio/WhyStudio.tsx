@@ -9,7 +9,7 @@ import { AFTER_HELLO, CAPABILITIES, ENGAGEMENTS, EXCLUSIONS, HOME_QUESTIONS, MEC
  */
 export default function WhyStudio() {
   return (
-    <section id="why" aria-labelledby="why-title" className="relative border-t border-void-line bg-void py-20 md:py-28">
+    <section id="why" aria-labelledby="why-title" className="relative border-t border-void-line bg-void py-16 md:py-24">
       <div className="container-v2">
         <p className="s-label">Why WebSellPro</p>
         <h2 id="why-title" className="s-h2 mt-4 max-w-3xl">
@@ -29,7 +29,7 @@ export default function WhyStudio() {
           ))}
         </div>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-5">
             <p className="s-label">{MECHANISM.eyebrow}</p>
             <h3 className="s-h2 mt-4 !text-[clamp(1.9rem,3.6vw,3rem)]">{MECHANISM.heading}</h3>
@@ -48,12 +48,12 @@ export default function WhyStudio() {
           </ol>
         </div>
 
-        <p className="s-muted mt-16 max-w-3xl border-t border-void-line pt-8 text-sm">
+        <p className="s-muted mt-10 max-w-3xl border-t border-void-line pt-8 text-sm">
           <span className="font-display text-2xl text-studio-ink">{PRODUCTION_RECORD.sites} sites</span> built across {PRODUCTION_RECORD.categories} business categories from {PRODUCTION_RECORD.templates} templates.{' '}
           {PRODUCTION_RECORD.note}
         </p>
 
-        <div className="mt-20">
+        <div className="mt-12">
           <p className="s-label">What we don&rsquo;t do</p>
           <h3 className="s-h2 mt-4 max-w-3xl !text-[clamp(1.9rem,3.6vw,3rem)]">The things we won&rsquo;t claim.</h3>
           <p className="s-muted mt-5 max-w-2xl leading-relaxed">An agency site is mostly assertions. Here is what is missing from ours, and why.</p>
@@ -67,7 +67,7 @@ export default function WhyStudio() {
           </dl>
         </div>
 
-        <div className="mt-20">
+        <div className="mt-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="s-label">Engagement models</p>
@@ -99,7 +99,7 @@ export default function WhyStudio() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-4">
             <p className="s-label">Before you ask</p>
             <h3 className="s-h2 mt-4 !text-[clamp(1.9rem,3.6vw,3rem)]">The questions that come up first.</h3>
@@ -120,7 +120,7 @@ export default function WhyStudio() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           <h3 className="sr-only">{AFTER_HELLO.heading}</h3>
           {AFTER_HELLO.steps.map((step) => (
             <article key={step.n} className="s-glass p-7">
