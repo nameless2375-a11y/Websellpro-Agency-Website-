@@ -8,7 +8,8 @@
  * Route: GET/POST /api/webhooks/instagram
  *
  * Server-only env:
- *   INSTAGRAM_APP_SECRET   signs deliveries as X-Hub-Signature(-256)
+ *   META_APP_SECRET        signs deliveries as X-Hub-Signature-256
+ *                          (legacy INSTAGRAM_APP_SECRET fallback)
  *   INSTAGRAM_VERIFY_TOKEN  chosen secret, entered in Meta dashboard
  *   DATABASE_URL            Neon Postgres (Preview + Development only)
  */

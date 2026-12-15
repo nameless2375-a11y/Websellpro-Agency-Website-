@@ -12,6 +12,7 @@
  */
 import { neon } from '@neondatabase/serverless'
 import { decrypt } from '@/lib/meta/crypto'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 import { expectedInstagramUsername, normalizeInstagramUsername } from './config'
 
 export type Query = (text: string, params?: unknown[]) => Promise<Record<string, unknown>[]>
@@ -165,7 +166,7 @@ export async function saveToken(query: Query, input: SaveTokenInput): Promise<vo
 
 /** Resolves a Neon-backed query function, or null when DATABASE_URL is absent. */
 export function resolveInstagramQuery(): Query | null {
-  const databaseUrl = process.env.DATABASE_URL
+  const databaseUrl = agencyDatabaseUrl()
   if (!databaseUrl) return null
   const sql = neon(databaseUrl)
   return (text, params) => sql.query(text, params) as Promise<Record<string, unknown>[]>

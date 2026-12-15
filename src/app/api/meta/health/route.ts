@@ -17,6 +17,7 @@ import { NextResponse } from 'next/server'
 import { neon } from '@neondatabase/serverless'
 import { authorizeRead } from '@/lib/meta/outbound-auth'
 import { buildMetaHealthReport, type HealthQuery } from '@/lib/meta/health'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -32,7 +33,7 @@ export async function GET(request: Request) {
   const auth = authorizeRead(request)
   if (!auth.ok) return plain(auth.message, auth.status)
 
-  const databaseUrl = process.env.DATABASE_URL
+  const databaseUrl = agencyDatabaseUrl()
   let query: HealthQuery | null = null
   if (databaseUrl) {
     const sql = neon(databaseUrl)

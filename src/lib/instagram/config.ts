@@ -11,6 +11,8 @@
  * Server-only: never import this from a client component.
  */
 
+import { agencyDatabaseUrl } from '@/lib/db/connection'
+
 /** Graph API version used by every Instagram call. Meta's current version (2026). */
 export const GRAPH_API_VERSION = 'v27.0'
 export const GRAPH_ORIGIN = 'https://graph.facebook.com'
@@ -63,7 +65,7 @@ export function outboundAllowed(env: Env = process.env): boolean {
 
 /** Whether a stored token may be used for live Graph calls in this environment. */
 export function liveApiAllowed(env: Env = process.env): boolean {
-  return Boolean(env.DATABASE_URL && env.META_ENCRYPTION_KEY && metaAppId(env))
+  return Boolean(agencyDatabaseUrl(env) && env.META_ENCRYPTION_KEY && metaAppId(env))
 }
 
 export interface InstagramConfigStatus {
@@ -88,7 +90,7 @@ export function instagramConfigStatus(env: Env = process.env): InstagramConfigSt
     expectedUsername: Boolean(expectedInstagramUsername(env)),
     verifyToken: Boolean(env.INSTAGRAM_VERIFY_TOKEN),
     encryptionKey: Boolean(env.META_ENCRYPTION_KEY),
-    database: Boolean(env.DATABASE_URL),
+    database: Boolean(agencyDatabaseUrl(env)),
     outboundAllowed: outboundAllowed(env),
   }
 }

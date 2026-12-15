@@ -340,8 +340,10 @@ export function validateContainerPayload(payload: Record<string, unknown>): Cont
   if (params.video_url && !params.media_type) {
     return { ok: false, params: {}, error: 'media_type is required for video' }
   }
-  if (params.caption && Buffer.byteLength(params.caption, 'utf8') > 2200) {
-    return { ok: false, params: {}, error: 'caption exceeds 2200 bytes' }
+  // Meta's documented limit is 2200 characters, counted as code points so a
+  // multi-byte caption is not rejected early (byte length is not the limit).
+  if (params.caption && Array.from(params.caption).length > 2200) {
+    return { ok: false, params: {}, error: 'caption exceeds 2200 characters' }
   }
 
   return { ok: true, params }
@@ -444,6 +446,11 @@ export async function sendMessage(
   recipientId: string,
   message: string,
 ): Promise<ApiResult<Record<string, unknown>>> {
+  // Meta rejects message text over 1000 UTF-8 bytes; fail locally with a
+  // clear error instead of a provider round-trip.
+  if (!message || Buffer.byteLength(message, 'utf8') > 1000) {
+    return { ok: false, reason: 'error', status: 400, message: 'Message text must be 1-1000 bytes' }
+  }
   const auth = await accessTokenFor(tokenStore, accountId)
   if (!auth.ok) return failed(auth)
   return graphRequest(`/${accountId}/messages`, auth.token, {

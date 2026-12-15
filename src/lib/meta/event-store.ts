@@ -12,6 +12,7 @@
  * null and the caller fails closed (HTTP 503).
  */
 import { neon } from '@neondatabase/serverless'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 
 export type EventInsertResult = 'inserted' | 'duplicate'
 
@@ -72,7 +73,7 @@ export function createNeonEventStore(
 export function resolveMetaEventStore(
   table: string,
 ): MetaEventStore | null {
-  const databaseUrl = process.env.DATABASE_URL
+  const databaseUrl = agencyDatabaseUrl()
   if (!databaseUrl) return null
   return createNeonEventStore(databaseUrl, { table })
 }

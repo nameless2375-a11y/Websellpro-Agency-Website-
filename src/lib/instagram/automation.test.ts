@@ -190,6 +190,22 @@ describe('routeEvent', () => {
     const result = await routeEvent(query, event())
     expect(result).toMatchObject({ matched: 1, inserted: 0, duplicates: 1 })
   })
+
+  it('never marks an external run executed: a pre-approved one is approved', async () => {
+    process.env.INSTAGRAM_ALLOW_OUTBOUND = 'true'
+    const { query, calls } = fakeQuery([
+      {
+        match: /FROM instagram_automation_rules/,
+        rows: [{ ...ruleRow, requires_approval: false }],
+      },
+      { match: /INSERT INTO instagram_automation_runs/, rows: [{ id: '10' }] },
+    ])
+    const result = await routeEvent(query, event())
+    expect(result).toMatchObject({ matched: 1, inserted: 1, pendingApproval: 0 })
+    const insert = calls.find((call) => call.text.includes('INSERT INTO instagram_automation_runs'))
+    expect(insert?.params).toContain('approved')
+    expect(insert?.params).not.toContain('executed')
+  })
 })
 
 describe('run lifecycle', () => {

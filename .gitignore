@@ -41,3 +41,4 @@ next-env.d.ts
 # the internal engineering journal (names real leads, a partial token, n8n ids).
 .validation/
 docs/
+.env*

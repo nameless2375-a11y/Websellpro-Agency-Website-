@@ -9,7 +9,6 @@
  * Server-only env (never NEXT_PUBLIC_, never committed):
  *   META_WHATSAPP_ACCESS_TOKEN   system-user access token for sending
  *   META_WHATSAPP_PHONE_NUMBER_ID   phone number to send from
- *   META_WHATSAPP_BUSINESS_ACCOUNT_ID   where required by the API
  *
  * Route: POST /api/whatsapp/send
  * Body: { to: string, text: string, type?: 'text' }

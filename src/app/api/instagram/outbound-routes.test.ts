@@ -202,6 +202,13 @@ describe('POST /api/instagram/messages', () => {
     expect(response.status).toBe(400)
     expect(mocks.sendMessage).not.toHaveBeenCalled()
   })
+
+  it("rejects text over Meta's 1000-byte message limit", async () => {
+    // 600 characters, 1200 UTF-8 bytes: valid by character count, invalid for Meta.
+    const response = await message(jsonRequest('http://localhost/api/instagram/messages', { recipient_id: 'psid-1', message: 'é'.repeat(600) }))
+    expect(response.status).toBe(400)
+    expect(mocks.sendMessage).not.toHaveBeenCalled()
+  })
 })
 
 describe('/api/instagram/comments', () => {

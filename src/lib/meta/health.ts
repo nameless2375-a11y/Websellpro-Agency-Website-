@@ -13,6 +13,7 @@
  */
 import { expectedInstagramUsername, metaAppId, metaAppSecret } from '@/lib/instagram/config'
 import { whatsappOutboundAllowed } from '@/lib/meta/outbound-auth'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 
 export type ConfiguredState = 'configured' | 'missing'
 
@@ -103,7 +104,7 @@ export async function buildMetaHealthReport(
   const report: MetaHealthReport = {
     generatedAt: now.toISOString(),
     environment: env.VERCEL_ENV ?? 'unknown',
-    database: { configured: Boolean(env.DATABASE_URL), reachable: false },
+    database: { configured: Boolean(agencyDatabaseUrl(env)), reachable: false },
     encryption: state(env.META_ENCRYPTION_KEY),
     readApiKey: state(env.META_EVENTS_API_KEY),
     outbound: {

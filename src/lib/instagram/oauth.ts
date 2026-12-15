@@ -228,35 +228,51 @@ export async function exchangeCodeForToken(
   }
 }
 
+/** Hard cap on account-discovery pages (Meta pages are small; this prevents a loop). */
+const MAX_ACCOUNT_PAGES = 10
+
 /**
- * Discovers Instagram professional accounts assigned to the system-user token.
- * Returns the first account by default, but all accounts are available for explicit selection.
- * GET /me/assigned_instagram_accounts?fields=id,username
+ * Discovers every Instagram professional account assigned to the system-user
+ * token, following Meta's cursor pagination (a client can share more accounts
+ * than fit on one page, and the expected account must not be missed).
+ * GET /me/assigned_instagram_accounts?fields=id,username[&after=<cursor>]
  */
 export async function discoverInstagramAccounts(
   accessToken: string,
 ): Promise<Array<{ id: string; username: string }>> {
-  const url = `${GRAPH_BASE}/me/assigned_instagram_accounts?${new URLSearchParams({
-    fields: 'id,username',
-    access_token: accessToken,
-  }).toString()}`
+  const accounts: Array<{ id: string; username: string }> = []
+  let after: string | null = null
 
-  const response = await fetch(url, {
-    redirect: 'error',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10_000),
-  })
+  for (let page = 0; page < MAX_ACCOUNT_PAGES; page += 1) {
+    const params = new URLSearchParams({ fields: 'id,username', access_token: accessToken })
+    if (after) params.set('after', after)
+    const url = `${GRAPH_BASE}/me/assigned_instagram_accounts?${params.toString()}`
 
-  if (!response.ok) throw new Error(`Account discovery failed: HTTP ${response.status}`)
+    const response = await fetch(url, {
+      redirect: 'error',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+    })
 
-  const data = (await response.json()) as {
-    data?: Array<{ id: string; username: string }>
-    error?: { message?: string }
+    if (!response.ok) throw new Error(`Account discovery failed: HTTP ${response.status}`)
+
+    const data = (await response.json()) as {
+      data?: Array<{ id: string; username: string }>
+      paging?: { cursors?: { after?: string } }
+      error?: { message?: string }
+    }
+
+    if (data.error) throw new Error(`Account discovery error: ${data.error.message}`)
+
+    const items = data.data ?? []
+    accounts.push(...items)
+
+    const nextAfter = data.paging?.cursors?.after
+    if (items.length === 0 || !nextAfter || nextAfter === after) break
+    after = nextAfter
   }
 
-  if (data.error) throw new Error(`Account discovery error: ${data.error.message}`)
-
-  return data.data ?? []
+  return accounts
 }
 
 /**

@@ -18,6 +18,7 @@
 import { NextResponse } from 'next/server'
 import { neon } from '@neondatabase/serverless'
 import { buildEventsQuery, parseLimit, parseSince } from '@/lib/meta/events-query'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 import { authorizeRead } from '@/lib/meta/outbound-auth'
 
 export const runtime = 'nodejs'
@@ -45,7 +46,7 @@ export async function GET(request: Request) {
   if (!since.ok) return plain('Bad Request: invalid since timestamp', 400)
   const limit = parseLimit(url.searchParams.get('limit'))
 
-  const databaseUrl = process.env.DATABASE_URL
+  const databaseUrl = agencyDatabaseUrl()
   if (!databaseUrl) return plain('Service Unavailable: no database', 503)
   const sql = neon(databaseUrl)
 

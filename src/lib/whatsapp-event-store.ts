@@ -13,6 +13,7 @@
  */
 import { neon } from '@neondatabase/serverless'
 import type { NormalisedWhatsAppEvent } from './whatsapp-webhook'
+import { agencyDatabaseUrl } from '@/lib/db/connection'
 
 export type EventInsertResult = 'inserted' | 'duplicate'
 
@@ -77,7 +78,7 @@ export function createNeonEventStore(databaseUrl: string): WhatsAppEventStore {
  * Neon Postgres, and the caller answers 503 when this returns null.
  */
 export function resolveWhatsAppEventStore(): WhatsAppEventStore | null {
-  const databaseUrl = process.env.DATABASE_URL
+  const databaseUrl = agencyDatabaseUrl()
   if (!databaseUrl) return null
   return createNeonEventStore(databaseUrl)
 }

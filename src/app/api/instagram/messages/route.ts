@@ -53,7 +53,10 @@ export async function POST(request: Request) {
   const recipientId = typeof body.recipient_id === 'string' ? body.recipient_id : ''
   const message = typeof body.message === 'string' ? body.message.trim() : ''
   if (!recipientId) return plain('Bad Request: recipient_id required', 400)
-  if (!message || message.length > 1000) return plain('Bad Request: invalid message', 400)
+  // Meta's messaging limit is 1000 UTF-8 bytes, not characters.
+  if (!message || Buffer.byteLength(message, 'utf8') > 1000) {
+    return plain('Bad Request: invalid message', 400)
+  }
 
   const result = await sendMessage(tokenStore, accountId, recipientId, message)
   if (!result.ok) {

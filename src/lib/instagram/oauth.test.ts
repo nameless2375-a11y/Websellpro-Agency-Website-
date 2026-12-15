@@ -86,6 +86,7 @@ describe('exchangeCodeForToken (Unified Login)', () => {
   const fetchMock = vi.fn()
 
   beforeEach(() => {
+    fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)
   })
 
@@ -217,6 +218,7 @@ describe('discoverInstagramAccounts', () => {
   const fetchMock = vi.fn()
 
   beforeEach(() => {
+    fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)
   })
 
@@ -252,6 +254,30 @@ describe('discoverInstagramAccounts', () => {
     fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ data: [] }) })
     const accounts = await discoverInstagramAccounts('token')
     expect(accounts).toEqual([])
+  })
+
+  it('follows cursor pagination so a later page is not missed', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          data: [{ id: '17841234567890123', username: 'first_account' }],
+          paging: { cursors: { after: 'cursor-1' } },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ data: [{ id: '17841234567890124', username: 'websellpro.si' }] }),
+      })
+
+    const accounts = await discoverInstagramAccounts('SUAT_token')
+
+    expect(accounts).toEqual([
+      { id: '17841234567890123', username: 'first_account' },
+      { id: '17841234567890124', username: 'websellpro.si' },
+    ])
+    const [secondUrl] = fetchMock.mock.calls[1] as [string]
+    expect(secondUrl).toContain('after=cursor-1')
   })
 
   it('throws on API error', async () => {

@@ -331,8 +331,15 @@ export async function routeEvent(query: Query, event: NormalisedInstagramEvent):
     if (!matchesRule(rule, event)) continue
     result.matched += 1
 
+    // Nothing external executes at routing time (there is no executor here).
+    // A record action is its own execution; an external action can only be
+    // pending_approval or approved (ready for the founder to execute).
     const approval = needsApproval(rule)
-    const status: RunStatus = approval ? 'pending_approval' : 'executed'
+    const status: RunStatus = !isExternalAction(rule.actionType)
+      ? 'executed'
+      : approval
+        ? 'pending_approval'
+        : 'approved'
     const runResult = {
       context,
       message: typeof rule.actionConfig.message === 'string' ? rule.actionConfig.message : null,
