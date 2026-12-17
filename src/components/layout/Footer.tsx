@@ -11,11 +11,13 @@ const pages = [
   { href: '/approach', label: 'Approach' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/contact', label: 'Contact' },
+  { href: '/guides', label: 'Guides' },
 ]
 
 const legal = [
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
+  { href: '/data-deletion', label: 'Data deletion' },
 ]
 
 export default function Footer() {
@@ -50,6 +52,14 @@ export default function Footer() {
           <div>
             <p className="text-label font-medium uppercase text-ink-muted">Contact</p>
             <ul className="mt-4 space-y-2">
+              <li>
+                <Link
+                  href="/whatsapp"
+                  className="inline-flex min-h-11 min-w-11 items-center text-small text-ink-body transition-colors duration-[160ms] hover:text-accent motion-reduce:transition-none md:min-h-0 md:min-w-0"
+                >
+                  WhatsApp page
+                </Link>
+              </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
