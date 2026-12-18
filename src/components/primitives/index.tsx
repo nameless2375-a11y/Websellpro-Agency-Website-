@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import type { CtaId } from '@/lib/analytics'
 
 /* ==========================================================================
    V2 primitives — blueprint §F.5.
@@ -40,13 +41,19 @@ export function Eyebrow({
   children,
   tone = 'paper',
   className,
+  'data-motion': motion,
+  'data-motion-delay': motionDelay,
 }: {
   children: ReactNode
   tone?: Tone
   className?: string
+  'data-motion'?: string
+  'data-motion-delay'?: number
 }) {
   return (
     <p
+      data-motion={motion}
+      data-motion-delay={motionDelay}
       className={cn(
         'text-label font-medium uppercase',
         tone === 'peak' ? 'text-peak-muted' : 'text-ink-muted',
@@ -69,12 +76,16 @@ export function Heading({
   size = 'l',
   tone = 'paper',
   className,
+  'data-motion': motion,
+  'data-motion-delay': motionDelay,
 }: {
   children: ReactNode
   level?: 1 | 2 | 3 | 4
   size?: 'xl' | 'l' | 'm'
   tone?: Tone
   className?: string
+  'data-motion'?: string
+  'data-motion-delay'?: number
 }) {
   const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4'
   const sizes = {
@@ -85,6 +96,8 @@ export function Heading({
 
   return (
     <Tag
+      data-motion={motion}
+      data-motion-delay={motionDelay}
       className={cn(
         'font-display font-normal text-balance-v2',
         sizes[size],
@@ -153,6 +166,7 @@ export function Button({
   href,
   variant = 'solid',
   className,
+  cta,
   site,
   ...rest
 }: {
@@ -160,11 +174,13 @@ export function Button({
   href: string
   variant?: keyof typeof buttonVariant
   className?: string
+  /** Controlled analytics identifier; omitted for ordinary links. */
+  cta?: CtaId
   /** Portfolio slug; makes a click report as portfolio_open instead of cta_click. */
   site?: string
 } & Omit<ComponentProps<typeof Link>, 'href' | 'className'>) {
   // Read by the delegated click tracker in Analytics: label and slug only, never user data.
-  const track = { 'data-cta': typeof children === 'string' ? children : undefined, 'data-site': site }
+  const track = { 'data-cta': cta, 'data-site': site }
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')
   const classes = cn(buttonBase, buttonVariant[variant], className)
   // The primary action carries a small arrow that steps forward on hover.
@@ -188,7 +204,7 @@ export function Button({
   }
 
   return (
-    <Link href={href} className={classes} {...track} {...rest}>
+    <Link href={href} className={classes} {...rest} {...track}>
       {label}
     </Link>
   )
@@ -200,11 +216,14 @@ export function TextLink({
   href,
   tone = 'paper',
   className,
+  cta,
 }: {
   children: ReactNode
   href: string
   tone?: Tone
   className?: string
+  /** Controlled analytics identifier; omitted for ordinary links. */
+  cta?: CtaId
 }) {
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')
   const classes = cn(
@@ -217,14 +236,14 @@ export function TextLink({
 
   if (isExternal) {
     return (
-      <a href={href} className={classes} data-cta={typeof children === 'string' ? children : undefined}>
+      <a href={href} className={classes} data-cta={cta}>
         {children}
       </a>
     )
   }
 
   return (
-    <Link href={href} className={classes} data-cta={typeof children === 'string' ? children : undefined}>
+    <Link href={href} className={classes} data-cta={cta}>
       {children}
     </Link>
   )
@@ -256,3 +275,37 @@ export function Card({
 export function Rule({ className }: { className?: string }) {
   return <hr className={cn('border-0 border-t border-rule', className)} />
 }
+
+/** ==========================================================================
+    Service & Category Icons — single-file, no external icon library
+    ========================================================================== */
+export {
+  WebsiteDesignIcon,
+  RebuildIcon,
+  LocalBusinessIcon,
+  CafeIcon,
+  RestaurantIcon,
+  GymIcon,
+  ClinicIcon,
+  DentistIcon,
+  SalonIcon,
+  BakeryIcon,
+  RealEstateIcon,
+  InteriorDesignIcon,
+  YogaStudioIcon,
+  StepUnderstandIcon,
+  StepBuildIcon,
+  StepReviewIcon,
+  StepLaunchIcon,
+  PerformanceIcon,
+  AccessibilityIcon,
+  SEOIcon,
+  ProductionReactIcon,
+  WhatsAppIcon,
+  EmailIcon,
+  PhoneIcon,
+  InstagramIcon,
+  categoryIconMap,
+  serviceIconMap,
+  processIconMap,
+} from '@/components/icons/ServiceIcons'

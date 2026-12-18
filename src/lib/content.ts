@@ -292,7 +292,7 @@ export const MECHANISM = {
     {
       n: '03',
       title: 'You decide',
-      body: 'If it is not right, say so and we revise it, or walk away owing nothing. We only invoice once you have seen what you are buying.',
+      body: 'If it is not right, say so during the two agreed revision rounds, or walk away owing nothing. We only invoice once you have seen what you are buying.',
     },
   ],
 } as const
@@ -304,7 +304,7 @@ export const MECHANISM = {
 export const SERVICES = [
   {
     title: 'Website design and build',
-    body: 'The whole thing, from structure and copy hierarchy through to a deployed production site. Custom design — no theme with your logo dropped into it.',
+    body: 'Custom Studio, from ₹34,999: information architecture, visual design and a production build designed from first principles for one business — never a theme with your logo dropped into it.',
     detail: [
       'Information architecture and page structure',
       'Visual design system: type, colour, spacing, motion',
@@ -324,7 +324,7 @@ export const SERVICES = [
   },
   {
     title: 'Local business sites',
-    body: 'Fixed-price, fast, for cafes, clinics, salons and shops that need a credible web presence and a phone that rings. This is the entry tier — a different product from a studio engagement, priced accordingly.',
+    body: 'Local Launch (₹9,999) and Business Growth (₹19,999) for cafes, clinics, salons and shops that need a credible web presence and a working enquiry path. Both are template-based packages with a fixed scope, not fully bespoke studio projects.',
     detail: [
       'Mobile-first, built for a mid-range phone on 4G',
       'Call, WhatsApp and directions, one tap from anywhere',
@@ -393,39 +393,76 @@ export const EXCLUSIONS = [
 
 export const ENGAGEMENTS = [
   {
-    kind: 'Local business website',
-    forWho: 'Cafes, clinics, salons, shops',
-    price: '₹4,999',
-    priceNote: 'Paid only after you have opened the finished site.',
-    body: 'Fixed-price and fast, built on our own template system. A credible, quick site that gets a local business found and makes it easy to call. Deliberately a smaller product than a studio engagement — not a discounted version of one.',
-    // Every line is already stated elsewhere on the site (/pricing FAQ and
-    // note, SERVICES). The page count is deliberately absent: unconfirmed.
+    id: 'local-launch',
+    kind: 'Local Launch',
+    forWho: 'For a small local business that needs a complete, credible first site',
+    price: '₹9,999',
+    priceNote: 'Package and scope agreed before your tailored preview. Invoice only after you have seen the working site.',
+    body: 'A personalized website built on our proven template system, with the essentials a local business needs. It is not presented as a fully bespoke build.',
     includes: [
-      'Mobile-first build on a proven template',
-      'Call, WhatsApp and directions on every screen',
-      'Local search structure and Google Business Profile setup',
-      'Revisions during review are included',
-      'Ready to review in about two to four weeks',
+      'Personalized design on our proven template system',
+      'Responsive, mobile-first implementation',
+      'Business information, services/menu, hours and gallery where applicable',
+      'Click-to-call, WhatsApp and Google Maps links',
+      'Basic on-page SEO',
+      'Google Business Profile setup assistance',
       'You see the working site before you are invoiced',
     ],
     extras:
-      'Not included: domain registration and hosting beyond a free tier. You pay those directly, and we tell you the cost before it is incurred.',
-    primary: true,
+      'Not included unless explicitly quoted: domain registration, paid hosting, premium licenses, photography and external services. Third-party costs are paid directly by you where applicable.',
+    primary: false,
+    pageLimit: 'Up to 5 standard pages',
+    delivery: '2–3 weeks after receiving required content and access',
+    revisions: 'Two consolidated revision rounds within the agreed scope',
+    ctaLabel: 'Enquire about Local Launch',
   },
   {
-    kind: 'Studio engagement',
-    forWho: 'Businesses that have outgrown a template',
-    price: 'Quoted per project',
-    priceNote: 'Scoped after a conversation about what the site has to do.',
-    body: 'A custom site designed and built for one business — its own structure, its own design system, its own content. Scoped and quoted after a conversation about what the site has to do.',
+    id: 'business-growth',
+    kind: 'Business Growth',
+    forWho: 'For a growing business that needs more content and lead capture',
+    price: '₹19,999',
+    priceNote: 'Package and scope agreed before your tailored preview. Invoice only after you have seen the working site.',
+    body: 'More extensive design customization and a business-specific structure, with an enquiry form and lead capture built in. Still based on our proven system rather than a fully bespoke studio project.',
     includes: [
-      'Custom design, not a theme',
-      'Production Next.js build, repository yours at handover',
-      'Performance and accessibility measured before launch',
+      'More extensive design customization',
+      'Business-specific sections and conversion-focused structure',
+      'Enquiry form and lead-capture functionality',
+      'Services, FAQs, gallery and other relevant business content',
+      'Local SEO foundations and appropriate structured data',
+      'GA4 and Search Console setup when you provide required access',
       'You see the working site before you are invoiced',
     ],
-    extras: null,
+    extras:
+      'Not included unless explicitly quoted: domain registration, paid hosting, premium licenses, photography and external services. Third-party costs are paid directly by you where applicable.',
     primary: false,
+    pageLimit: 'Up to 8 pages',
+    delivery: '3–4 weeks, subject to scope and content readiness',
+    revisions: 'Two consolidated revision rounds within the agreed scope',
+    ctaLabel: 'Enquire about Business Growth',
+  },
+  {
+    id: 'custom-studio',
+    kind: 'Custom Studio',
+    forWho: 'For a business that needs a bespoke structure, design or interactions',
+    price: 'From ₹34,999',
+    priceNote: 'Scope, price and timeline quoted after reviewing the project. Invoice only after you have seen the working site.',
+    body: 'Custom information architecture and visual design for one business, with bespoke sections and interactions. Designed from first principles rather than a fixed pattern.',
+    includes: [
+      'Custom information architecture and visual design',
+      'Bespoke sections and interactions',
+      'Production website implementation',
+      'Technical SEO foundations',
+      'Performance and accessibility checks',
+      'Repository and website handover',
+      'Custom integrations and advanced functionality scoped separately',
+    ],
+    extras:
+      'Not included unless explicitly quoted: domain registration, paid hosting, premium licenses, photography and external services. Third-party costs are paid directly by you where applicable.',
+    primary: false,
+    pageLimit: 'Scoped to the project',
+    delivery: 'Quoted after reviewing the project',
+    revisions: 'Two consolidated revision rounds within the agreed scope',
+    ctaLabel: 'Enquire about Custom Studio',
   },
 ] as const
 
@@ -440,16 +477,16 @@ export const QUESTIONS = [
     a: 'After the site is built and you have opened it yourself. Not on signature, not on a deposit, not at a milestone before there is anything to look at. If you decide against it, you walk away owing nothing — that is the whole point of the arrangement, not a promotional offer.',
   },
   {
-    q: 'Why is one price fixed and the other quoted?',
-    a: 'Because they are different products. A local business site is built on our template system, so the scope is known in advance and the price can be too. A studio engagement is designed for one business from its structure up, so it is quoted after we understand what the site has to do. Quoting a studio project from a menu would mean guessing, and the guess would be wrong in one direction or the other.',
+    q: 'Why are two packages fixed and one quoted?',
+    a: 'Local Launch (₹9,999) and Business Growth (₹19,999) use our proven template system, so their page limits and scope are known in advance. Custom Studio (from ₹34,999) is designed for one business from its structure up, so its price and timeline are quoted after we review the project.',
   },
   {
     q: 'What if I want changes after I see it?',
-    a: 'Expected, and built into the sequence. The review step exists precisely so you can say what is wrong while changing it is still cheap. Revisions during review are part of the engagement, not a variation order.',
+    a: 'Each package includes two consolidated revision rounds within the agreed scope: two sets of changes gathered together and applied during review. Work outside that scope is quoted separately.',
   },
   {
     q: 'How long does it take?',
-    a: 'A local business site is usually ready to review in about two to four weeks. A studio engagement depends entirely on scope, and we give you a real timeline when we quote rather than an optimistic one to win the work.',
+    a: 'Local Launch targets 2–3 weeks and Business Growth 3–4 weeks after we receive the required content and access. Custom Studio is quoted after review, with a realistic timeline rather than an optimistic one.',
   },
   {
     q: 'What do I actually own at the end?',

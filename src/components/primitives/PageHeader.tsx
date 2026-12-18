@@ -9,16 +9,16 @@ export default function PageHeader({
 }: {
   eyebrow: string
   heading: ReactNode
-  lead: string
+  lead: ReactNode
 }) {
   return (
     <section className="bg-paper pb-8 pt-12 md:pb-8 md:pt-16">
       <div className="container-v2">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <Heading level={1} size="xl" className="mt-6 max-w-4xl">
+        <Eyebrow data-motion="enter">{eyebrow}</Eyebrow>
+        <Heading level={1} size="xl" className="mt-6 max-w-4xl" data-motion="enter" data-motion-delay={90}>
           {heading}
         </Heading>
-        <p className="measure mt-8 text-body-l text-ink-body">{lead}</p>
+        <p className="measure mt-8 text-body-l text-ink-body" data-motion="enter" data-motion-delay={180}>{lead}</p>
       </div>
     </section>
   )

@@ -1,5 +1,6 @@
 import { Button, Eyebrow, Heading, Text, TextLink } from '@/components/primitives'
 import { siteConfig } from '@/lib/site'
+import type { CtaId } from '@/lib/analytics'
 
 /**
  * The close. One of exactly two dark surfaces on the site.
@@ -12,10 +13,12 @@ export default function CTABlock({
   eyebrow = 'Start a conversation',
   heading = 'Tell us what the site has to do.',
   body = 'A short message is enough to begin. We will tell you honestly whether this is work we would do well — and if it is, you will see the site before you are invoiced.',
+  ctaId,
 }: {
   eyebrow?: string
   heading?: string
   body?: string
+  ctaId: CtaId
 }) {
   return (
     <section className="section-v2 bg-peak text-peak-ink">
@@ -29,7 +32,7 @@ export default function CTABlock({
             {body}
           </Text>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button href="/contact" variant="peak">
+            <Button href="/contact" variant="peak" cta={ctaId}>
               Start a project
             </Button>
             <TextLink href={siteConfig.contact.phoneHref} tone="peak">

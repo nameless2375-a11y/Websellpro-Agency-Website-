@@ -105,7 +105,12 @@
      Two categories only: proof and orientation. Blueprint §F.7.          */
   --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-micro: 160ms;
+  --duration-fast: 220ms;
+  --duration-state: 340ms;
   --duration-enter: 450ms;
+  --duration-reveal: 620ms;
+  --duration-ambient: 14s;
+  --stagger-motion: 90ms;
 
   /* V2.2 — travel distances for scroll-linked motion. V2.1 used 20px over a
      range that finished while the element was still at the bottom edge of the
@@ -134,6 +139,9 @@
   }
 
   html {
+    /* Clip, not hidden: horizontal rails keep their own scrolling without
+       changing the mobile visual viewport or breaking fixed-button hit tests. */
+    overflow-x: clip;
     /* Dark site: native dropdowns, scrollbars and date pickers render dark too (a light dropdown under light text was unreadable). */
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
@@ -143,6 +151,7 @@
   }
 
   body {
+    overflow-x: clip;
     background-color: var(--color-paper);
     color: var(--color-ink-body);
     font-family: var(--font-sans);
@@ -398,12 +407,10 @@
     }
   }
 
-  @media (min-width: 768px) {
-    @supports (animation-timeline: view()) {
-      .track {
-        animation-timeline: view();
-        animation-range: cover 5% cover 72%;
-      }
+  @supports (animation-timeline: view()) {
+    .track {
+      animation-timeline: view();
+      animation-range: cover 5% cover 72%;
     }
   }
 
@@ -809,6 +816,18 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* The native controller owns these only after IO/WAAPI is available. Until then
+   the CSS/no-JS fallback remains visible and functional. */
+html[data-motion-controller='ready'] .enter,
+html[data-motion-controller='ready'] .line-mask > span,
+html[data-motion-controller='ready'] .reveal,
+html[data-motion-controller='ready'] .reveal-media,
+html[data-motion-controller='ready'] .reveal-side,
+html[data-motion-controller='ready'] .reveal-side-right,
+html[data-motion-controller='ready'] [data-motion] {
+  animation: none !important;
 }
 
 /* Registered so the before/after sweep (WAAPI in BeforeAfter.tsx) interpolates

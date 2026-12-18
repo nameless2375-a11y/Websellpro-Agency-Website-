@@ -3,10 +3,7 @@ import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import './studio.css'
 import { siteConfig } from '@/lib/site'
-import Navigation from '@/components/layout/Navigation'
-import Footer from '@/components/layout/Footer'
-import Analytics from '@/components/layout/Analytics'
-import JsonLd from '@/components/layout/JsonLd'
+import RootChrome from '@/components/layout/RootChrome'
 import { siteGraph } from '@/lib/schema'
 
 const inter = Inter({
@@ -78,6 +75,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable}`}>
+      <head>
+        {/* Preload LCP hero images for faster LCP on homepage */}
+        <link rel="preload" href="/3d/kettle-and-kiln-d-lite.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/3d/kettle-and-kiln-m-lite.webp" as="image" type="image/webp" />
+      </head>
       <body className="bg-paper font-sans text-ink-body antialiased">
         <a
           href="#main"
@@ -85,11 +87,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navigation />
-        <main id="main">{children}</main>
-        <Footer />
-        <Analytics />
-        <JsonLd data={siteGraph()} />
+        <RootChrome schema={siteGraph()}>{children}</RootChrome>
       </body>
     </html>
   )

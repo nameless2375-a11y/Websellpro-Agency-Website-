@@ -21,7 +21,7 @@ export default function ServicesStudio({ services }: { services: readonly Studio
     <section id="services" aria-labelledby="services-title" className="relative bg-void py-16 md:py-24">
       <div className="container-v2">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl" data-motion="up">
             <p className="s-label">Services</p>
             <h2 id="services-title" className="s-h2 mt-4">
               Three kinds of work. <span className="s-em">Pick one.</span>
@@ -33,7 +33,7 @@ export default function ServicesStudio({ services }: { services: readonly Studio
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="relative h-[22rem] overflow-clip rounded-lg border border-void-line bg-void-raised sm:h-[26rem] lg:sticky lg:top-24 lg:col-span-7 lg:h-[34rem] lg:self-start">
+          <div data-motion="media" className="relative h-[22rem] overflow-clip rounded-lg border border-void-line bg-void-raised sm:h-[26rem] lg:sticky lg:top-24 lg:col-span-7 lg:h-[34rem] lg:self-start">
             <LazyScene
               label="services"
               className="absolute inset-0"
@@ -42,7 +42,7 @@ export default function ServicesStudio({ services }: { services: readonly Studio
               fallback={
                 <div className="poster-stack">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img key={active} src={POSTERS[active]} alt="" loading="lazy" decoding="async" className={active === 2 ? 'p-solo-phone' : 'p-solo'} />
+                  <img key={active} src={POSTERS[active]} alt={`${services[active].title} service illustration`} loading="lazy" decoding="async" className={`studio-swap ${active === 2 ? 'p-solo-phone' : 'p-solo'}`} />
                 </div>
               }
             />
@@ -53,7 +53,7 @@ export default function ServicesStudio({ services }: { services: readonly Studio
             {services.map((service, i) => {
               const open = active === i
               return (
-                <div key={service.title} className="s-row" data-open={open}>
+                <div key={service.title} className="s-row" data-open={open} data-motion="up" data-motion-index={i}>
                   <h3 className="m-0">
                     <button
                       type="button"
@@ -64,7 +64,6 @@ export default function ServicesStudio({ services }: { services: readonly Studio
                       onClick={() => setActive(i)}
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="s-label">0{i + 1}</span>
                         <span className="s-row__title font-display text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight transition-colors">{service.title}</span>
                       </span>
                       <span aria-hidden="true" className="font-mono text-xl text-mint">

@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import LazyScene from '@/components/three/LazyScene'
 import type { HeroBridge, HeroInput } from '@/components/three/HeroScene'
+import { WhatsAppIcon } from '@/components/primitives'
 
 const HeroScene = dynamic(() => import('@/components/three/HeroScene'), { ssr: false })
 
@@ -14,12 +15,17 @@ export type StudioDemo = { slug: string; name: string; category: string; kind: s
  * the 3D bundle loads, on a device without WebGL, and if the scene ever fails.
  */
 function HeroPoster({ items }: { items: StudioDemo[] }) {
+  const mainItem = items[0];
+  const backItem = items[1];
   return (
     <div className="poster-stack poster-hero">
       {/* eslint-disable @next/next/no-img-element */}
-      <img className="p-back-a" src={`/3d/${items[1].slug}-d-lite.webp`} alt="" loading="eager" fetchPriority="low" decoding="async" />
-      <img className="p-main" src={`/3d/${items[0].slug}-d-lite.webp`} alt="" loading="eager" fetchPriority="low" decoding="async" />
-      <img className="p-phone" src={`/3d/${items[0].slug}-m-lite.webp`} alt="" loading="lazy" decoding="async" />
+      <img className="p-back-a" src={`/3d/${backItem.slug}-d-lite.webp`} alt={`${backItem.name} website desktop view`} loading="eager" fetchPriority="low" decoding="async" />
+      <picture>
+        <source media="(max-width: 767px)" srcSet={`/3d/${mainItem.slug}-m-lite.webp`} />
+        <img className="p-main" src={`/3d/${mainItem.slug}-d-lite.webp`} alt={`${mainItem.name} website desktop view`} loading="eager" fetchPriority="high" decoding="async" />
+      </picture>
+      <img className="p-phone" src={`/3d/${mainItem.slug}-m-lite.webp`} alt={`${mainItem.name} website mobile view`} loading="lazy" decoding="async" />
       {/* eslint-enable @next/next/no-img-element */}
     </div>
   )
@@ -120,25 +126,28 @@ export default function HeroStudio({ items }: { items: StudioDemo[] }) {
 
               <h1 id="hero-title" className="mt-4 font-display text-[clamp(2.6rem,4.5vw,4.7rem)] font-normal leading-[0.96] tracking-[-0.03em] text-studio-ink md:mt-5 [text-wrap:balance]">
                 <span className="line-mask line-mask-1">
-                  <span>We build the website first.</span>
+                  <span>Websites That Actually Sell.</span>
                 </span>
                 <span className="line-mask line-mask-2">
-                  <span className="s-em">Then we show you.</span>
+                  <span className="s-em">Built before you buy.</span>
                 </span>
               </h1>
             </div>
 
             <p className="enter enter-3 relative z-10 max-w-[30rem] pb-8 pt-2 text-[1.0625rem] leading-relaxed text-studio-muted md:mt-6">
-              WebSellPro designs and builds production websites for businesses that have outgrown a template, and puts the
-              working site on a live URL for you to open on your own phone before anyone asks you for money.
+              WebSellPro designs and builds <span className="font-medium">custom website design</span> and <span className="font-medium">Next.js agency</span> production websites for businesses that have outgrown a template, and puts the
+              working site on a live URL for you to open on your own phone before anyone asks you for money. We <span className="font-medium">build before you buy</span> — you see the working site before any invoice.
             </p>
 
             <div className="enter enter-4 relative z-10 flex flex-wrap gap-3 pt-6 md:mt-9 md:max-w-[36rem]">
-              <a href="#start" data-cta="Start your project (hero)" className="s-btn s-btn--primary">
+              <a href="/contact" data-cta="hero_primary" className="s-btn s-btn--primary">
                 Start your project <span aria-hidden="true">→</span>
               </a>
-              <a href="#work" data-cta="Explore our work (hero)" className="s-btn s-btn--ghost">
-                Explore our work
+              <a href="/whatsapp" className="s-btn s-btn--ghost">
+                <WhatsAppIcon size={18} className="shrink-0" /> Chat on WhatsApp
+              </a>
+              <a href="/pricing" data-cta="hero_secondary" className="s-btn s-btn--ghost">
+                See prices &amp; packages
               </a>
             </div>
           </div>

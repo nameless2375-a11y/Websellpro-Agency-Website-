@@ -5,10 +5,13 @@ import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { captureAttribution, utmQuery } from '@/lib/attribution'
-import { track } from '@/lib/analytics'
+import { isCtaId, track } from '@/lib/analytics'
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 const KEY = 'wsp-analytics-consent'
+
+function getGAId(): string | undefined {
+  return process.env.NEXT_PUBLIC_GA_ID
+}
 
 /**
  * Google Analytics 4, loaded only after the visitor accepts. Renders no banner and loads
@@ -23,6 +26,7 @@ const KEY = 'wsp-analytics-consent'
  * query parameters, so campaign attribution survives and nothing personal can leak.
  */
 export default function Analytics() {
+  const GA_ID = getGAId()
   const [consent, setConsent] = useState<'granted' | 'denied' | null | undefined>(undefined)
   const pathname = usePathname()
   const lastPageView = useRef<string | null>(null)
@@ -40,7 +44,7 @@ export default function Analytics() {
     } catch {
       setConsent(null)
     }
-  }, [])
+  }, [GA_ID])
 
   // Define gtag ourselves, before the library arrives: calls queue on dataLayer and are
   // replayed when gtag.js loads, so an early page_view is not lost to a script race.
@@ -55,7 +59,7 @@ export default function Analytics() {
     }
     window.gtag('js', new Date())
     window.gtag('config', GA_ID, { anonymize_ip: true, send_page_view: false })
-  }, [consent])
+  }, [consent, GA_ID])
 
   // One page_view per path, however many times React re-runs this effect.
   useEffect(() => {
@@ -67,8 +71,8 @@ export default function Analytics() {
       page_location: `${window.location.origin}${pathname}${utmQuery()}`,
       page_path: pathname,
     })
-    if (pathname === '/services') track('service_page_view')
-  }, [consent, pathname])
+    if (pathname === '/services') track('service_page_view', { page_path: pathname })
+  }, [consent, pathname, GA_ID])
 
   // Delegated click tracking: any link, anywhere, without wiring each component.
   useEffect(() => {
@@ -82,7 +86,7 @@ export default function Analytics() {
       else if (href.startsWith('mailto:')) track('email_click', { page })
       else if (href.startsWith('tel:')) track('phone_click', { page })
       else if (a.dataset.site) track('portfolio_open', { site: a.dataset.site, page })
-      else if (a.dataset.cta) track('cta_click', { cta: a.dataset.cta, page })
+      else if (isCtaId(a.dataset.cta)) track('cta_click', { cta: a.dataset.cta, page })
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)

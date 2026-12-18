@@ -94,7 +94,7 @@ export default function PortfolioStudio({ projects }: { projects: readonly Studi
     <section id="work" aria-labelledby="work-title" className="relative border-t border-void-line bg-void py-16 md:py-24">
       <div className="container-v2">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl" data-motion="up">
             <p className="s-label">The work</p>
             <h2 id="work-title" className="s-h2 mt-4">
               Ten live websites. <span className="s-em">A different one for each kind of business.</span>
@@ -106,7 +106,7 @@ export default function PortfolioStudio({ projects }: { projects: readonly Studi
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8" data-motion="media">
             <div
               role="group"
               aria-roledescription="carousel"
@@ -127,7 +127,7 @@ export default function PortfolioStudio({ projects }: { projects: readonly Studi
                 fallback={
                   <div className="poster-stack">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img key={current.slug} src={`/3d/${current.slug}-d.webp`} alt="" loading="lazy" decoding="async" className="p-solo" />
+                    <img key={current.slug} src={`/3d/${current.slug}-d.webp`} alt={`${current.name} website desktop view`} loading="lazy" decoding="async" className="studio-swap p-solo" />
                   </div>
                 }
               />
@@ -153,7 +153,7 @@ export default function PortfolioStudio({ projects }: { projects: readonly Studi
             </div>
           </div>
 
-          <article className="s-glass p-6 lg:col-span-4 lg:p-8" aria-live="polite" aria-atomic="true">
+          <article key={current.slug} data-gallery-detail className="s-glass studio-swap p-6 lg:col-span-4 lg:p-8" aria-live="polite" aria-atomic="true">
             <p className="s-label">
               {current.category} · {current.kind}
             </p>

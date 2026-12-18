@@ -530,3 +530,165 @@ select.s-field option {
   padding: 0.3rem 0.85rem;
   font-size: 0.82rem;
 }
+
+/* ---- Hero visual entrance + restrained ambient motion -------------------
+   The copy already enters on the document timeline. These are the independent
+   visual beats the static poster was missing. Transform only, so LCP paint is
+   never delayed by opacity. */
+.hero-room::before {
+  animation: hero-grid-drift var(--duration-ambient) ease-in-out infinite;
+}
+
+.hero-room::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(42rem 30rem at 68% 34%, rgba(79, 216, 160, 0.09), transparent 68%);
+  animation: hero-light-drift var(--duration-ambient) ease-in-out infinite;
+}
+
+.poster-hero .p-back-a {
+  animation:
+    poster-back-enter 720ms var(--ease-out-quint) 260ms both,
+    poster-back-float 13s ease-in-out 1.2s infinite;
+}
+
+.poster-hero .p-main {
+  animation:
+    poster-main-enter 760ms var(--ease-out-quint) 340ms both,
+    poster-main-float 12s ease-in-out 1.25s infinite;
+}
+
+.poster-hero .p-phone {
+  animation:
+    poster-phone-enter 700ms var(--ease-out-quint) 460ms both,
+    poster-phone-float 14s ease-in-out 1.35s infinite;
+}
+
+@keyframes hero-grid-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes hero-light-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.04); }
+}
+
+@keyframes poster-back-enter {
+  from { transform: translate(-28px, -18px); }
+  to { transform: none; }
+}
+
+@keyframes poster-main-enter {
+  from { transform: translateY(40px) scale(0.98); }
+  to { transform: none; }
+}
+
+@keyframes poster-phone-enter {
+  from { transform: translate(24px, 24px); }
+  to { transform: none; }
+}
+
+@keyframes poster-back-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes poster-main-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes poster-phone-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-room::before,
+  .hero-room::after,
+  .poster-hero .p-back-a,
+  .poster-hero .p-main,
+  .poster-hero .p-phone {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---- State-change and content transitions ----------------------------- */
+.s-row__body > div {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out-quint),
+    transform var(--duration-fast) var(--ease-out-quint);
+}
+
+.s-row[data-open='true'] .s-row__body > div {
+  opacity: 1;
+  transform: none;
+  transition-delay: 70ms;
+}
+
+.studio-swap {
+  animation: studio-swap var(--duration-state) var(--ease-out-quint) both;
+}
+
+.faq-answer {
+  animation: faq-answer-in 280ms var(--ease-out-quint) both;
+}
+
+.s-field {
+  transition:
+    border-color var(--duration-micro),
+    box-shadow var(--duration-micro);
+}
+
+.s-chip {
+  transition:
+    transform var(--duration-micro) var(--ease-out-quint),
+    border-color var(--duration-micro),
+    background-color var(--duration-micro);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-chip:hover {
+    transform: translateY(-1px);
+  }
+}
+
+#process li[data-active='true'] .process-node {
+  background: var(--color-mint);
+}
+
+@keyframes studio-swap {
+  from { opacity: 0; transform: translateY(12px) scale(0.992); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-row__body > div,
+  .s-row[data-open='true'] .s-row__body > div,
+  .studio-swap,
+  .faq-answer {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .s-chip,
+  .s-chip:hover,
+  .s-field {
+    transform: none;
+    transition: none;
+  }
+}

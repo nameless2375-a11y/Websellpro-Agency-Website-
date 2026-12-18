@@ -32,6 +32,8 @@ export default function Reveal({
   return (
     <Tag
       className={cn('reveal', className)}
+      data-motion="up"
+      data-motion-index={index}
       style={index ? ({ ...style, '--i': index } as CSSProperties) : style}
     >
       {children}

@@ -1,12 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import EnquiryJourney from '@/components/studio/EnquiryJourney'
+import { pageMeta } from '@/lib/meta'
 import HeroStudio, { type StudioDemo } from '@/components/studio/HeroStudio'
 import PortfolioStudio, { type StudioProject } from '@/components/studio/PortfolioStudio'
 import ProcessStudio from '@/components/studio/ProcessStudio'
 import ServicesStudio from '@/components/studio/ServicesStudio'
 import WhyStudio from '@/components/studio/WhyStudio'
-import { DEMOS, PROCESS, SERVICES } from '@/lib/content'
-import { siteConfig } from '@/lib/site'
+import { DEMOS, ENGAGEMENTS, PROCESS, SERVICES } from '@/lib/content'
 
 /** The windows in the hero scene: four of the ten live demo sites, in their composition order. */
 const HERO_DEMOS: StudioDemo[] = ['kettle-and-kiln', 'thali-house', 'sahaj-clinic', 'rep-house'].map((slug) => {
@@ -26,10 +26,16 @@ const PROJECTS: StudioProject[] = DEMOS.map((d) => ({
   notes: d.notes,
 }))
 
+export const metadata: Metadata = pageMeta(
+  'Website Design in Gujarat, India',
+  'WebSellPro designs and builds production websites for small businesses in Gujarat, India. Three fixed-price packages start at ₹9,999 — we build the working site and show it to you before any invoice.',
+  '/',
+)
+
 /**
- * The home page, as one continuous dark "studio" with three interactive 3D scenes:
+ * The home page, as one continuous dark "studio" with four WebGL scenes:
  * 1 Hero (windows into live sites) · 2 Services · 3 Process · 4 The work · 5 Why WebSellPro ·
- * 6 Start your project (WhatsApp-first enquiry).
+ * 6 A clear start with separate written and WhatsApp routes.
  *
  * Every scene is progressive enhancement over plain HTML that already carries the full content, so
  * search engines, screen readers, reduced-motion visitors and devices without WebGL get the same
@@ -46,25 +52,43 @@ export default function Home() {
 
       <section id="start" aria-labelledby="start-title" className="hero-room relative border-t border-void-line py-16 md:py-24">
         <div className="container-v2 relative grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5" data-motion="up">
             <p className="s-label">Start your project</p>
             <h2 id="start-title" className="s-h2 mt-4">
-              Tell us what the site <span className="s-em">has to do.</span>
+              Choose how you’d like to <span className="s-em">begin.</span>
             </h2>
             <p className="s-muted mt-6 max-w-md text-[1.05rem] leading-relaxed">
-              Four short steps and we prepare the message for you. It opens in WhatsApp, where you read it, change it if you like, and press Send yourself. We reply in our own words, usually within a working day.
+              Packages start at {ENGAGEMENTS[0].price}. We agree the package and scope first, then
+              prepare a tailored preview for you to open on your own phone. You decide after you
+              have seen the working site.
             </p>
-            <ul className="mt-8 grid gap-3 text-[0.95rem]">
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />No call needed to get a quote.</li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />You see the working site before you are invoiced.</li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />Rather not use WhatsApp? Email or phone are one tap away at the last step.</li>
-            </ul>
-            <p className="s-muted mt-8 text-sm">
-              Prefer the written form? <Link href="/contact#form" className="inline-flex min-h-11 items-center text-studio-ink underline underline-offset-4">Use the contact form</Link>.
+            <ol className="mt-8 grid gap-3 text-[0.95rem]">
+              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />Choose a package or send a short enquiry.</li>
+              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />We confirm the scope and price before demo work.</li>
+              <li className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-mint" />Review the working preview and decide.</li>
+            </ol>
+            <p className="s-muted mt-6 text-sm">
+              See <Link href="/pricing" className="text-studio-ink underline underline-offset-4">all three packages</Link> before you write.
             </p>
           </div>
-          <div className="min-w-0 lg:col-span-7">
-            <EnquiryJourney contact={{ whatsappNumber: siteConfig.contact.whatsappNumber, email: siteConfig.contact.email, phone: siteConfig.contact.phone, phoneHref: siteConfig.contact.phoneHref }} />
+
+          <div className="grid min-w-0 content-start gap-4 lg:col-span-7 sm:grid-cols-2" data-motion="media">
+            <Link href="/contact" className="s-glass s-lift flex min-h-56 flex-col justify-between p-7 md:p-9">
+              <div>
+                <p className="s-label">Written enquiry</p>
+                <h3 className="mt-4 font-display text-[1.8rem] leading-tight text-studio-ink">Tell us what the site needs to do.</h3>
+                <p className="s-muted mt-3 text-[0.95rem]">A few sentences is enough. No WhatsApp step and no call needed.</p>
+              </div>
+              <span className="s-label mt-8 inline-flex items-center gap-2 underline underline-offset-4">Open the enquiry form <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link href="/whatsapp" className="s-glass s-lift flex min-h-56 flex-col justify-between p-7 md:p-9">
+              <div>
+                <p className="s-label">WhatsApp</p>
+                <h3 className="mt-4 font-display text-[1.8rem] leading-tight text-studio-ink">Prepare a message in a few steps.</h3>
+                <p className="s-muted mt-3 text-[0.95rem]">A separate page with the guided WhatsApp journey. You press Send yourself.</p>
+              </div>
+              <span className="s-label mt-8 inline-flex items-center gap-2 underline underline-offset-4">Go to WhatsApp page <span aria-hidden="true">→</span></span>
+            </Link>
           </div>
         </div>
       </section>

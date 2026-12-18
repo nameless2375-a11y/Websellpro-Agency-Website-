@@ -17,7 +17,13 @@ const links = [
   { href: '/services', label: 'Services' },
   { href: '/approach', label: 'Approach' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/guides', label: 'Guides' },
 ]
+
+/** A link is active on its own route and on any route below it (/guides/...). */
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
 
 export default function Navigation() {
   const [open, setOpen] = useState(false)
@@ -82,19 +88,19 @@ export default function Navigation() {
           WebSellPro
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8" aria-label="Primary">
           {links.map((link) => {
-            const active = pathname === link.href
+            const active = isActive(pathname, link.href)
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'text-small transition-colors duration-[160ms] motion-reduce:transition-none',
+                  'text-small underline decoration-transparent decoration-2 underline-offset-8 transition-[color,text-decoration-color] duration-[160ms] motion-reduce:transition-none',
                   active
-                    ? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
-                    : 'text-ink-muted hover:text-ink',
+                    ? 'text-ink decoration-accent'
+                    : 'text-ink-muted hover:text-ink hover:decoration-accent/60',
                 )}
               >
                 {link.label}
@@ -103,7 +109,7 @@ export default function Navigation() {
           })}
           <Link
             href={startHref}
-            data-cta="Start a project (header)"
+            data-cta="nav_cta"
             className="btn-v2 inline-flex min-h-10 items-center rounded-md border border-rule-strong px-4 text-small font-medium text-ink transition-[background-color,border-color,transform] duration-[160ms] hover:border-ink hover:bg-accent-wash motion-reduce:transition-none"
           >
             Start a project
@@ -113,7 +119,7 @@ export default function Navigation() {
         <div className="flex items-center gap-2 md:hidden">
           <Link
             href={startHref}
-            data-cta="Start a project (header)"
+            data-cta="nav_cta"
             className="btn-v2 inline-flex min-h-11 items-center whitespace-nowrap rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-[background-color,border-color,transform] duration-[160ms] hover:border-ink hover:bg-accent-wash motion-reduce:transition-none"
           >
             Start a project
@@ -146,6 +152,7 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
+                aria-current={isActive(pathname, link.href) ? 'page' : undefined}
                 className="border-b border-rule py-5 font-display text-display-m text-ink"
               >
                 {link.label}
@@ -154,7 +161,7 @@ export default function Navigation() {
             <Link
               href={startHref}
               onClick={() => setOpen(false)}
-              data-cta="Start a project (menu)"
+              data-cta="nav_cta"
               className="btn-v2 mt-8 inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-6 text-small font-medium text-paper transition-[background-color,transform] duration-[160ms] hover:bg-accent-hover motion-reduce:transition-none"
             >
               Start a project
