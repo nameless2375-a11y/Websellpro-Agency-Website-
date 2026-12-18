@@ -96,7 +96,7 @@ export default function ServicesPage() {
         </p>
       </Section>
 
-      <CTABlock />
+      <CTABlock ctaId="services_cta" />
     </>
   )
 }

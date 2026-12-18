@@ -1,0 +1,25 @@
+name: typecheck
+
+# Catches TypeScript and lint errors on the committed tree before a Vercel
+# Preview build does. Vercel only validates after a push, and a local build of
+# a dirty working tree can pass while the committed files fail.
+on:
+  push:
+    branches: ['preview/**', main, v2]
+  pull_request:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.29.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm lint
