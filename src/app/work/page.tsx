@@ -220,6 +220,7 @@ export default function WorkPage() {
       </Section>
 
       <CTABlock
+        ctaId="work_cta"
         eyebrow="Be the first named"
         heading="Your site could be the one with a name on it."
         body="Early clients get founder-level attention and the same build-before-you-buy terms as everyone else. Tell us what you need and we will show you the working site before any invoice."

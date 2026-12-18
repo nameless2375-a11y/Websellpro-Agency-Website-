@@ -67,6 +67,7 @@ export default function PricingPage() {
       </Section>
 
       <CTABlock
+        ctaId="services_cta"
         eyebrow="Get a number"
         heading="Tell us the scope and we’ll quote it."
         body="A few sentences about the business and what the site has to do is enough for a realistic figure. No call required to get one."
