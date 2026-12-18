@@ -1,27 +1,39 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import './studio.css'
 import { siteConfig } from '@/lib/site'
 import RootChrome from '@/components/layout/RootChrome'
 import { siteGraph } from '@/lib/schema'
 
-const inter = Inter({
-  subsets: ['latin'],
+/*
+ * Fonts are self-hosted (files in ./fonts, subset to the Latin + punctuation +
+ * currency + arrows the site uses). next/font/google fetches its CSS from
+ * fonts.googleapis.com at build time, and its loader crashes on any returned URL
+ * without a known font-file extension (`/\.(woff|woff2|eot|ttf|otf)$/.exec(url)[1]`)
+ * — which is what broke the Vercel Preview builds. Local files keep the exact
+ * typefaces with no network dependency at build time.
+ */
+
+const inter = localFont({
+  src: './fonts/inter-var.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 })
 
 /** Labels, URLs and step numbers on the dark studio home page. Small, so only the used weights load. */
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const geistMono = localFont({
+  src: [
+    { path: './fonts/geist-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/geist-mono-500.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-geist-mono',
   display: 'swap',
 })
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
+const instrumentSerif = localFont({
+  src: './fonts/instrument-serif-400.woff2',
   weight: '400',
   variable: '--font-instrument-serif',
   display: 'swap',
