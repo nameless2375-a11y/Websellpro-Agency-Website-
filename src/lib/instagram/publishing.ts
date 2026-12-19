@@ -62,6 +62,11 @@ function replay(job: PublishJob): PublishOutcome {
   }
 }
 
+function canReplay(job: PublishJob): boolean {
+  if (job.stage === 'container') return job.containerId !== null
+  return job.status === 'published' && job.mediaId !== null
+}
+
 export async function publishIdempotent(input: PublishInput): Promise<PublishOutcome> {
   if (!IDEMPOTENCY_KEY_PATTERN.test(input.idempotencyKey)) {
     return {
@@ -84,6 +89,9 @@ export async function publishIdempotent(input: PublishInput): Promise<PublishOut
         payload: { ok: false, error: `Previous attempt failed: ${existing.error ?? 'unknown error'}` },
       }
     }
+    if (!canReplay(existing)) {
+      return { status: 409, payload: { ok: false, error: 'Request with this Idempotency-Key is in progress' } }
+    }
     return replay(existing)
   }
 
@@ -96,7 +104,7 @@ export async function publishIdempotent(input: PublishInput): Promise<PublishOut
   )
   if (reserved.length === 0) {
     const concurrent = await findJob(query, idempotencyKey)
-    if (concurrent && concurrent.stage === stage && concurrent.status !== 'failed') {
+    if (concurrent && concurrent.stage === stage && concurrent.status !== 'failed' && canReplay(concurrent)) {
       return replay(concurrent)
     }
     return { status: 409, payload: { ok: false, error: 'Request with this Idempotency-Key is in progress' } }

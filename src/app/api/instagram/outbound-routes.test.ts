@@ -264,4 +264,30 @@ describe('Instagram read routes', () => {
   it.each(routes)('%s reaches the API when authorized', async (_label, call) => {
     expect((await call(READ_KEY)).status).toBe(200)
   })
+
+  it('rejects a non-numeric media limit before calling Graph', async () => {
+    const response = await media(getRequest('http://localhost/api/instagram/media?limit=not-a-number'))
+    expect(response.status).toBe(400)
+    expect(mocks.getMedia).not.toHaveBeenCalled()
+  })
+
+  it('passes a validated account-insight date range to Graph', async () => {
+    const response = await insights(getRequest('http://localhost/api/instagram/insights?since=100&until=200'))
+    expect(response.status).toBe(200)
+    expect(mocks.getAccountInsights).toHaveBeenCalledWith(
+      expect.anything(),
+      'ig-1',
+      expect.anything(),
+      { since: 100, until: 200 },
+    )
+  })
+
+  it.each(['since=abc', 'since=200&until=100', 'until=abc', 'since=-1'])(
+    'rejects an invalid insight date range (%s)',
+    async (query) => {
+      const response = await insights(getRequest(`http://localhost/api/instagram/insights?${query}`))
+      expect(response.status).toBe(400)
+      expect(mocks.getAccountInsights).not.toHaveBeenCalled()
+    },
+  )
 })

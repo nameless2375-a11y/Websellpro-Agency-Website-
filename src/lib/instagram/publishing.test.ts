@@ -101,6 +101,25 @@ describe('publishIdempotent', () => {
     ).toBe(409)
   })
 
+  it('returns 409 instead of acknowledging an in-progress publish', async () => {
+    const { query } = fakeQuery([
+      {
+        match: /FROM instagram_publish_jobs/,
+        rows: [{ stage: 'publish', container_id: 'container-1', media_id: null, status: 'pending', error: null }],
+      },
+    ])
+    const outcome = await publishIdempotent({
+      query,
+      accountId: 'ig-1',
+      tokenStore,
+      idempotencyKey: 'key-0000001',
+      body: { creation_id: 'container-1' },
+    })
+    expect(outcome.status).toBe(409)
+    expect(outcome.payload).not.toMatchObject({ ok: true })
+    expect(mocks.publishMedia).not.toHaveBeenCalled()
+  })
+
   it('creates a container once and records its id', async () => {
     mocks.publishContainer.mockResolvedValue({ ok: true, data: { id: 'container-1' } })
     const { query, calls } = fakeQuery([

@@ -97,7 +97,7 @@ describe('POST /api/whatsapp/send', () => {
     expect(json.ok).toBe(true)
 
     const [url, init] = fetchMock.mock.calls[0] as [string, { headers: Record<string, string>; body: string }]
-    expect(url).toBe('https://graph.facebook.com/v22.0/1292519037277990/messages')
+    expect(url).toBe('https://graph.facebook.com/v27.0/1292519037277990/messages')
     expect(init.headers.Authorization).toBe('Bearer synthetic-access-token')
     const payload = JSON.parse(init.body)
     expect(payload.messaging_product).toBe('whatsapp')
@@ -165,6 +165,78 @@ describe('POST /api/whatsapp/send', () => {
     const response = await POST(post({ to: '919000000000', text: 'Hello' }))
     expect(response.status).toBe(403)
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('sends an approved template after re-checking its current status', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          id: '123',
+          name: 'order_update',
+          language: 'en_US',
+          status: 'APPROVED',
+          parameter_format: 'POSITIONAL',
+          components: [{ type: 'BODY', text: 'Order {{1}} is {{2}}' }],
+        }),
+      })
+      .mockResolvedValueOnce({ ok: true, status: 200 })
+
+    const response = await POST(post({
+      to: '919000000000',
+      type: 'template',
+      templateId: '123',
+      components: [{
+        type: 'body',
+        parameters: [{ type: 'text', text: 'A-42' }, { type: 'text', text: 'shipped' }],
+      }],
+    }))
+    expect(response.status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock.mock.calls[0][0]).toContain('https://graph.facebook.com/v27.0/123?')
+    const [url, init] = fetchMock.mock.calls[1]
+    expect(url).toBe('https://graph.facebook.com/v27.0/1292519037277990/messages')
+    expect(JSON.parse(init.body)).toMatchObject({
+      type: 'template',
+      template: {
+        name: 'order_update',
+        language: { code: 'en_US' },
+        components: [{
+          type: 'body',
+          parameters: [{ type: 'text', text: 'A-42' }, { type: 'text', text: 'shipped' }],
+        }],
+      },
+    })
+  })
+
+  it.each(['PENDING', 'REJECTED', 'PAUSED', 'DISABLED'])('blocks a %s template before sending', async (status) => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        id: '123', name: 'order_update', language: 'en_US', status,
+        rejected_reason: status === 'REJECTED' ? 'INVALID_FORMAT' : undefined,
+        components: [{ type: 'BODY', text: 'Static body' }],
+      }),
+    })
+    const response = await POST(post({ to: '919000000000', type: 'template', templateId: '123' }))
+    expect(response.status).toBe(409)
+    expect(await response.json()).toMatchObject({ ok: false, templateStatus: status })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects invalid template parameters before sending', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        id: '123', name: 'order_update', language: 'en_US', status: 'APPROVED',
+        parameter_format: 'POSITIONAL', components: [{ type: 'BODY', text: 'Order {{1}}' }],
+      }),
+    })
+    const response = await POST(post({
+      to: '919000000000', type: 'template', templateId: '123', components: [],
+    }))
+    expect(response.status).toBe(400)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
   it('never logs the access token', async () => {

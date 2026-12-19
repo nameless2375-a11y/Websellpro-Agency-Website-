@@ -40,10 +40,27 @@ export async function GET(request: Request) {
   const { accountId, tokenStore } = context
   const url = new URL(request.url)
   const objectId = url.searchParams.get('object_id') || undefined
+  const range: { since?: number; until?: number } = {}
+  for (const key of ['since', 'until'] as const) {
+    const value = url.searchParams.get(key)
+    if (value === null) continue
+    if (!/^\d+$/.test(value)) return plain(`Bad Request: invalid ${key}`, 400)
+    const parsed = Number(value)
+    if (!Number.isSafeInteger(parsed)) return plain(`Bad Request: invalid ${key}`, 400)
+    range[key] = parsed
+  }
+  if (range.since !== undefined && range.until !== undefined && range.since > range.until) {
+    return plain('Bad Request: since must not be later than until', 400)
+  }
 
   const result = objectId
     ? await getMediaInsights(tokenStore, accountId, objectId, MEDIA_INSIGHT_METRICS)
-    : await getAccountInsights(tokenStore, accountId, ACCOUNT_INSIGHT_METRICS)
+    : await getAccountInsights(
+        tokenStore,
+        accountId,
+        ACCOUNT_INSIGHT_METRICS,
+        Object.keys(range).length > 0 ? range : undefined,
+      )
   if (!result.ok) {
     if (result.reason === 'not_configured') return plain('Not configured', 503)
     return plain(`Upstream error: ${result.status}`, result.status)
