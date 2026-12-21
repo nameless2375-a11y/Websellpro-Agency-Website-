@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
+  async redirects() {
+    return [
+      // /privacy was renamed to /privacy-policy on 2026-12-20 (Meta app submission);
+      // keep the old path working. Retired routes stay out of the sitemap.
+      { source: '/privacy', destination: '/privacy-policy', statusCode: 301 },
+    ]
+  },
 }
 
 export default nextConfig

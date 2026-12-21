@@ -38,26 +38,36 @@ export default function EngagementCard({
       <p className="text-label font-medium uppercase text-ink-muted">{tier.forWho}</p>
       <Heading className="mt-4 font-display text-display-m text-ink">{tier.kind}</Heading>
 
-      <p
-        className={cn(
-          'font-display leading-none text-ink',
-          tier.primary
-            ? cn('mt-8', full ? 'text-display-xl' : 'text-display-l')
-            : 'mt-8 text-display-m text-ink-body',
-        )}
-      >
+      <p className={cn('mt-8 font-display leading-none text-ink', full ? 'text-display-l' : 'text-display-m')}>
         {tier.price}
       </p>
       <p className="mt-3 text-small text-ink-muted">{tier.priceNote}</p>
 
       <p className="measure mt-6 flex-1 text-body text-ink-body">{tier.body}</p>
 
-      {(full || tier.primary) && (
+      {full && (
+        <dl className="mt-8 border-y border-rule">
+          {[
+            ['Pages', tier.pageLimit],
+            ['Target delivery', tier.delivery],
+            ['Revisions', tier.revisions],
+          ].map(([label, value]) => (
+            <div key={label} className="grid gap-1 border-b border-rule py-3 last:border-b-0">
+              <dt className="text-label font-medium uppercase text-ink-muted">{label}</dt>
+              <dd className="text-small text-ink-body">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {full && (
         <ul className="mt-8">
-          {tier.includes.map((item) => (
+          {tier.includes.map((item, itemIndex) => (
             <li
               key={item}
-              className="flex gap-3 border-t border-rule py-3 text-small text-ink-body first:border-t-0 first:pt-0"
+              data-motion="up"
+                data-motion-index={itemIndex}
+                className="flex gap-3 border-t border-rule py-3 text-small text-ink-body first:border-t-0 first:pt-0"
             >
               <svg
                 aria-hidden="true"
@@ -81,8 +91,8 @@ export default function EngagementCard({
 
       {full && (
         <div className="mt-8">
-          <Button href="/contact" variant={tier.primary ? 'solid' : 'quiet'}>
-            {tier.primary ? 'Start a project' : 'Ask about a studio project'}
+          <Button href={`/contact?package=${tier.id}`} variant="solid">
+            {tier.ctaLabel}
           </Button>
         </div>
       )}

@@ -15,7 +15,7 @@ const pages = [
 ]
 
 const legal = [
-  { href: '/privacy', label: 'Privacy' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms' },
   { href: '/data-deletion', label: 'Data deletion' },
 ]

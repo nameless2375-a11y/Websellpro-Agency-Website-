@@ -10,7 +10,7 @@ const routes = [
   '/pricing',
   '/contact',
   '/whatsapp',
-  '/privacy',
+  '/privacy-policy',
   '/terms',
   '/data-deletion',
   '/guides',
@@ -19,8 +19,9 @@ const routes = [
 
 /** Significant content modification dates.
  *  Pages modified by the 2026-11-16 SEO change set use the release date.
- *  Privacy received new BreadcrumbList structured data, updated metadata, and
- *  substantive analytics/consent disclosures on 2026-11-22.
+ *  2026-12-20: /privacy renamed to /privacy-policy (old path is a 301) and all
+ *  three legal pages updated for the Meta app submission — WhatsApp coverage,
+ *  Google processor disclosure, security practices, deletion-request details.
  */
 const lastModified: Record<string, string> = {
   '/': '2026-12-09',
@@ -30,9 +31,9 @@ const lastModified: Record<string, string> = {
   '/pricing': '2026-12-09',
   '/contact': '2026-12-09',
   '/whatsapp': '2026-12-09',
-  '/privacy': '2026-12-09',
-  '/terms': '2026-11-16',
-  '/data-deletion': '2026-12-17',
+  '/privacy-policy': '2026-12-20',
+  '/terms': '2026-12-20',
+  '/data-deletion': '2026-12-20',
   '/guides': '2026-12-09',
   '/guides/website-development-cost-in-india': '2026-12-08',
   // /pricing and /contact unchanged — no lastmod

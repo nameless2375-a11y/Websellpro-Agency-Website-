@@ -19,6 +19,15 @@ export const SERVICES_REQUIRED = [
   'Not sure yet',
 ] as const
 
+/** Client-only budget guidance. It is included in the message, never a new payload key. */
+export const BUDGET_OPTIONS = [
+  'Under ₹10,000',
+  '₹10,000–₹20,000',
+  '₹20,000–₹35,000',
+  '₹35,000+',
+  'Not sure yet',
+] as const
+
 export const LIMITS = {
   name: 120,
   email: 200,

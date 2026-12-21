@@ -4,5 +4,13 @@
 # on, skipping them fails every `pnpm install` / `pnpm build` with
 # ERR_PNPM_IGNORED_BUILDS. Both packages are trusted, widely-used dependencies.
 allowBuilds:
+  esbuild: true
   sharp: true
   unrs-resolver: true
+
+# Targeted transitive security fixes. Next 15.5.29 is the latest 15.5 release but
+# pins a vulnerable PostCSS; ESLint's minimatch 3.1.5 permits the patched
+# brace-expansion release.
+overrides:
+  "next@15.5.29>postcss": "8.5.33"
+  "minimatch@3.1.5>brace-expansion": "1.1.21"

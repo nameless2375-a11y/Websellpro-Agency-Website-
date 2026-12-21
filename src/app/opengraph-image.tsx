@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, color: '#6e675b', letterSpacing: 4 }}>
-          WEBSELLPRO
+          WebSellPro
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 76, color: '#1a1815', lineHeight: 1.05 }}>

@@ -11,7 +11,7 @@ import { breadcrumb, faqPage } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Pricing',
-  'Two engagement models: studio projects quoted per brief, and a fixed-price local business site at ₹4,999. You see the finished site before you are invoiced.',
+  'Three packages: Local Launch at ₹9,999, Business Growth at ₹19,999, and Custom Studio from ₹34,999. You see the finished site before you are invoiced.',
   '/pricing',
 )
 
@@ -22,8 +22,8 @@ export default function PricingPage() {
       <JsonLd data={faqPage(QUESTIONS)} />
       <PageHeader
         eyebrow="Pricing"
-        heading="One price for a local site. One payment rule."
-        lead="A studio project and a local business site are genuinely different products, priced differently and scoped differently. What does not change is when money moves: after you have seen the working site."
+        heading="Three packages. One payment rule."
+        lead="Local Launch and Business Growth are fixed-scope builds on our proven template system; Custom Studio is bespoke work for one business, quoted after we review the project. What does not change is when money moves: after you have seen the working site."
       />
 
       <Section>
@@ -68,9 +68,9 @@ export default function PricingPage() {
 
       <CTABlock
         ctaId="services_cta"
-        eyebrow="Get a number"
-        heading="Tell us the scope and we’ll quote it."
-        body="A few sentences about the business and what the site has to do is enough for a realistic figure. No call required to get one."
+        eyebrow="Get started"
+        heading="Not sure which package fits?"
+        body="A few sentences about the business and what the site has to do is enough — we will point you to the right package, or tell you honestly if this is work we would not do well. You see the working site before you are invoiced."
       />
     </>
   )

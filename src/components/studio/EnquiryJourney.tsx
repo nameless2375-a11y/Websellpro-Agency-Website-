@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   CAPS,
   CATEGORY_OPTIONS,
@@ -19,6 +20,25 @@ import {
 
 export type Contact = { whatsappNumber: string; email: string; phone: string; phoneHref: string }
 
+/** Map URL category param to CATEGORY_OPTIONS value. */
+function mapCategoryParam(param: string): string | undefined {
+  const lower = param.toLowerCase()
+  const mapping: Record<string, string> = {
+    cafe: 'Cafe or restaurant',
+    café: 'Cafe or restaurant',
+    restaurant: 'Cafe or restaurant',
+    gym: 'Gym or fitness',
+    clinic: 'Dental practice or clinic',
+    dentist: 'Dental practice or clinic',
+    salon: 'Salon or spa',
+    bakery: 'Shop or retail',
+    'real estate': 'Real estate or interiors',
+    'interior design': 'Real estate or interiors',
+    'yoga studio': 'Professional services',
+  }
+  return mapping[lower]
+}
+
 /**
  * The guided project enquiry. Four steps, then a prepared WhatsApp message.
  *
@@ -31,8 +51,12 @@ export type Contact = { whatsappNumber: string; email: string; phone: string; ph
 export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact: Contact; /** Level of the step titles: 3 under a section h2 (home), 2 directly under a page h1 (/contact). */ headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const uid = useId()
+  const searchParams = useSearchParams()
+  const urlCategory = searchParams.get('category')
+  const initialCategory = useMemo(() => (urlCategory ? mapCategoryParam(urlCategory) : undefined), [urlCategory])
+
   const [step, setStep] = useState(0)
-  const [draft, setDraft] = useState<EnquiryDraft>(EMPTY_DRAFT)
+  const [draft, setDraft] = useState<EnquiryDraft>(initialCategory ? { ...EMPTY_DRAFT, category: initialCategory } : EMPTY_DRAFT)
   const [errors, setErrors] = useState<StepErrors>({})
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -98,7 +122,7 @@ export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact:
       </ol>
 
       {step === 0 && (
-        <div>
+        <div className="studio-swap">
           <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             What do you need?
           </Heading>
@@ -122,7 +146,7 @@ export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact:
       )}
 
       {step === 1 && (
-        <div>
+        <div className="studio-swap">
           <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             Tell us about the business.
           </Heading>
@@ -154,7 +178,7 @@ export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact:
       )}
 
       {step === 2 && (
-        <div>
+        <div className="studio-swap">
           <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             What should the site do?
           </Heading>
@@ -162,7 +186,7 @@ export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact:
             <div>
               <label htmlFor={fieldId('need')} className="mb-1 block text-sm text-studio-ink">What does the customer need?</label>
               <p id={`${fieldId('need')}-hint`} className="mb-2 text-[0.8rem] text-studio-muted">
-                Write 1 or 2 short lines about what the website should do. For example: &ldquo;A website for my dental clinic with our treatments, timings and an appointment button.&rdquo;
+                Write 1 or 2 short lines about what the website should do. For example: “A website for my dental clinic with our treatments, timings and an appointment button.”
               </p>
               <textarea id={fieldId('need')} className="s-field min-h-28" rows={4} maxLength={CAPS.need} placeholder="A website for my cafe with the menu and a table-booking button" value={draft.need} onChange={(e) => set('need', e.target.value)} {...aria('need')} />
               {err('need')}
@@ -189,7 +213,7 @@ export default function EnquiryJourney({ contact, headingLevel = 3 }: { contact:
       )}
 
       {step === 3 && (
-        <div>
+        <div className="studio-swap">
           <Heading ref={heading} tabIndex={-1} className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-tight text-studio-ink outline-none">
             Your message is ready.
           </Heading>

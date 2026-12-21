@@ -28,7 +28,7 @@ const PROJECTS: StudioProject[] = DEMOS.map((d) => ({
 
 export const metadata: Metadata = pageMeta(
   'Website Design in Gujarat, India',
-  'WebSellPro designs and builds production websites for small businesses in Gujarat, India. Three fixed-price packages start at ₹9,999 — we build the working site and show it to you before any invoice.',
+  'WebSellPro designs and builds production websites for small businesses in Gujarat, India. Three packages start at ₹9,999 — we build the working site and show it to you before any invoice.',
   '/',
 )
 

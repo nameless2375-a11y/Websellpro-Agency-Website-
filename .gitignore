@@ -41,3 +41,17 @@ next-env.d.ts
 # the internal engineering journal (names real leads, a partial token, n8n ids).
 .validation/
 docs/
+
+# Local artifacts and session records — never commit (founder-approved 2026-12-21)
+.planning/
+output/
+qa-screenshots/
+playwright-report/
+test-results/
+data/
+build_out.txt
+contact_test_out.txt
+meta_test_out.txt
+NOTION-SYNC-PENDING.md
+package-lock.json
+WEBSITE-*.md

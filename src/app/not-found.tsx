@@ -14,7 +14,7 @@ export default function NotFound() {
       <div className="container-v2">
         <Eyebrow>404</Eyebrow>
         <Heading level={1} size="l" className="mt-6">
-          That page isn&rsquo;t here.
+          That page isn’t here.
         </Heading>
         <Text size="lead" className="mt-6">
           It may have moved when we rebuilt the site. The work, services, approach and pricing

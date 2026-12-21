@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 import PageHeader from '@/components/primitives/PageHeader'
 import { Section } from '@/components/primitives'
 
-/** Shared shell for /privacy and /terms. Prose measure, no decoration. */
+/** Shared shell for the legal pages (/privacy-policy, /terms, /data-deletion). Prose measure, no decoration. */
 export default function LegalPage({
   title,
   lead,
@@ -11,7 +12,8 @@ export default function LegalPage({
   title: string
   lead: string
   updated: string
-  clauses: { heading: string; body: string }[]
+  /** String or JSX — JSX lets a clause carry a working mailto or internal link. */
+  clauses: { heading: string; body: ReactNode }[]
 }) {
   return (
     <>

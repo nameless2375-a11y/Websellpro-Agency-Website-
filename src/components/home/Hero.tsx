@@ -56,10 +56,14 @@ export default function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-center">
             <span className="enter enter-4 inline-flex">
-              <Button href="/contact">Start a project</Button>
+              <Button href="/contact" cta="hero_primary">
+                Start a project
+              </Button>
             </span>
             <span className="enter enter-5 inline-flex">
-              <TextLink href="/work">See our work</TextLink>
+              <TextLink href="/work" cta="hero_secondary">
+                See our work
+              </TextLink>
             </span>
           </div>
         </div>

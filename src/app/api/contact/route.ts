@@ -102,10 +102,14 @@ function sameOrigin(req: Request) {
  * about the visitor; it is what lets the founder match a failure to a message the
  * visitor then sent by WhatsApp or email. Never the URL, the secret, the upstream body
  * or anything the visitor typed.
+ *
+ * Returns a response with the error code in the body so the frontend can classify
+ * failures without guessing from HTTP status alone. Status 502 is retained for
+ * all delivery/upstream failures to preserve existing API contract.
  */
 function failed(kind: string, id: string) {
   console.error(`[contact] delivery failed: ${kind} id=${id}`)
-  return NextResponse.json({ error: 'delivery_failed' }, { status: 502 })
+  return NextResponse.json({ error: 'delivery_failed', code: kind }, { status: 502 })
 }
 
 export async function POST(req: Request) {
@@ -125,11 +129,13 @@ export async function POST(req: Request) {
 
   // Honeypot: real people never see this field. Pretend success so bots learn nothing.
   if (str(body.website, 200)) return NextResponse.json({ ok: true })
+  const submissionId = str(body.submissionId, 20)
+  // An empty or malformed payload with no submission id is invalid, not a quiet success.
+  if (!submissionId) return NextResponse.json({ error: 'invalid' }, { status: 400 })
   // Too fast to be a person, or no timing at all: same quiet treatment.
   const elapsed = typeof body.elapsedMs === 'number' ? body.elapsedMs : NaN
   if (!(elapsed >= MIN_FILL_MS)) return NextResponse.json({ ok: true })
 
-  const submissionId = str(body.submissionId, 20)
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   if (limited(ip, submissionId)) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
 
@@ -165,8 +171,9 @@ export async function POST(req: Request) {
   }
 
   // Fail closed: no destination or no secret means nothing is sent anywhere.
+  // Support dual-secret rotation: CONTACT_WEBHOOK_SECRET_NEW takes precedence when configured.
   const url = destination(process.env.CONTACT_WEBHOOK_URL)
-  const secret = process.env.CONTACT_WEBHOOK_SECRET
+  const secret = process.env.CONTACT_WEBHOOK_SECRET_NEW || process.env.CONTACT_WEBHOOK_SECRET
   if (!url || !secret) return NextResponse.json({ error: 'unconfigured' }, { status: 503 })
 
   const key = fingerprint(email, message)
