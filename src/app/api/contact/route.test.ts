@@ -173,6 +173,40 @@ describe('POST /api/contact', () => {
     expect(mockFetch).not.toHaveBeenCalled()
   })
 
+  it('rejects a submission with no consent before calling the webhook', async () => {
+    // consent: undefined is dropped by JSON.stringify, modelling an absent field.
+    const body = payload({ consent: undefined })
+
+    const response = await POST(request(body, '192.0.2.9'))
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'invalid' })
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('rejects a non-boolean consent value before calling the webhook', async () => {
+    const body = payload({ consent: 'Yes — privacy-2026-12-20' })
+
+    const response = await POST(request(body, '192.0.2.10'))
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'invalid' })
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('sends the canonical consent version string to the webhook', async () => {
+    mockFetch.mockResolvedValueOnce(upstream({ ok: true, row: 2 }))
+    const body = payload()
+
+    const response = await POST(request(body, '192.0.2.11'))
+
+    expect(response.status).toBe(200)
+    // The route stamps the policy version the visitor agreed to; this must match
+    // /privacy-policy and the Apps Script contract (see contact-intake-contract.test.ts).
+    expect(upstreamBody().consent).toBe(`Yes — ${CONSENT_VERSION}`)
+    expect(CONSENT_VERSION).toBe('privacy-2026-12-20')
+  })
+
   it('accepts a confirmed sheet row 2', async () => {
     mockFetch.mockResolvedValueOnce(upstream({ ok: true, row: 2 }))
     const body = payload()

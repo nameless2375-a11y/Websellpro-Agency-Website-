@@ -39,8 +39,18 @@ export const LIMITS = {
   referrer: 100,
 } as const
 
-/** Version of the privacy notice the visitor agreed to; stored beside the consent. */
-export const CONSENT_VERSION = 'privacy-2026-10-31'
+/**
+ * Version of the privacy notice the visitor agreed to; stored beside the consent.
+ *
+ * Must equal the version stamped on /privacy-policy AND the CONSENT_VERSION in
+ * docs/reference/contact-intake.gs — the route, the policy page and the Apps Script
+ * are one contract. Bumped 2026-12-21 from privacy-2026-10-31 to match the
+ * 2026-12-20 policy revision (WhatsApp coverage, Google processor disclosure,
+ * security practices, deletion details). The deployed Apps Script must be redeployed
+ * with the same version before this is promoted; it accepts the previous version
+ * only during the transition window (see contact-intake.gs).
+ */
+export const CONSENT_VERSION = 'privacy-2026-12-20'
 
 export const SUBMISSION_ID = /^WSP-[A-Z0-9]{12}$/
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/

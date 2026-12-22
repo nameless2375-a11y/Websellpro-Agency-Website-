@@ -2,6 +2,7 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PrivacyPage from './page'
+import { CONSENT_VERSION } from '@/lib/enquiry'
 
 describe('PrivacyPage', () => {
   afterEach(() => {
@@ -19,6 +20,13 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/nav_cta/)).toHaveTextContent('nav_cta')
     expect(screen.getByText(/services_cta/)).toHaveTextContent('services_cta')
     expect(screen.getByText(/work_cta/)).toHaveTextContent('work_cta')
+  })
+
+  it('stamps the same policy version the consent record stores', () => {
+    // The /privacy-policy version stamp and CONSENT_VERSION (route + Apps Script)
+    // are one contract; this fails if either side is bumped without the other.
+    render(<PrivacyPage />)
+    expect(screen.getByText(/Last updated:/)).toHaveTextContent(CONSENT_VERSION)
   })
 
   it('covers WhatsApp and links the privacy email as a working mailto', () => {

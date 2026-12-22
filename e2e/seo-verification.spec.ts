@@ -22,7 +22,7 @@ test.describe('SEO and Structured Data Verification', () => {
   })
 
   test('Privacy page - meta description length <= 160', async ({ page }) => {
-    await page.goto(`${PREVIEW_URL}/privacy`, { waitUntil: 'domcontentloaded', timeout: 90000 })
+    await page.goto(`${PREVIEW_URL}/privacy-policy`, { waitUntil: 'domcontentloaded', timeout: 90000 })
     // Use load instead of networkidle to avoid timeout on slow network
     await page.waitForLoadState('load', { timeout: 90000 })
     
@@ -44,7 +44,7 @@ test.describe('SEO and Structured Data Verification', () => {
     expect(bodyText).toContain('/pricing')
     expect(bodyText).toContain('/contact')
     expect(bodyText).toContain('/whatsapp')
-    expect(bodyText).toContain('/privacy')
+    expect(bodyText).toContain('/privacy-policy')
     expect(bodyText).toContain('/terms')
   })
 
@@ -135,7 +135,7 @@ test.describe('SEO and Structured Data Verification', () => {
       { path: '/work', title: 'Work', desc: 'Ten live demo websites' },
       { path: '/contact', title: 'Website enquiry', desc: 'Tell us what your website needs to do' },
       { path: '/whatsapp', title: 'WhatsApp', desc: 'guided WhatsApp message' },
-      { path: '/privacy', title: 'Privacy', desc: 'What personal data we collect' },
+      { path: '/privacy-policy', title: 'Privacy', desc: 'What personal data we collect' },
       { path: '/terms', title: 'Terms', desc: 'Engagement terms' },
     ]
     
