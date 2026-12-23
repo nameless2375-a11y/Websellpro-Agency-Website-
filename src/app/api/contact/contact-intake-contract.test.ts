@@ -19,8 +19,17 @@ type ScriptContract = {
 
 const SCRIPT_SECRET = 'synthetic-script-secret'
 
+/**
+ * Runs the Apps Script source in a sandbox. The source is the TRACKED fixture
+ * `contact-intake.fixture.gs` next to this test (byte-identical to
+ * docs/reference/contact-intake.gs, the deployment reference, and to the source
+ * deployed in the "WebSellPro Contact Intake — Production" Apps Script project;
+ * the deployed copy additionally sets SHEET_ID_OVERRIDE, which is deliberately
+ * not tracked because the spreadsheet id is local-only). Update all copies
+ * together — the tests below fail if the fixture drifts from the website contract.
+ */
 function loadScript(): ScriptContract {
-  const source = readFileSync(resolve(process.cwd(), 'docs/reference/contact-intake.gs'), 'utf8')
+  const source = readFileSync(resolve(process.cwd(), 'src/app/api/contact/contact-intake.fixture.gs'), 'utf8')
   const context = vm.createContext({
     ContentService: {
       MimeType: { JSON: 'application/json' },
