@@ -8,7 +8,7 @@ import { breadcrumb } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta(
   'Privacy Policy',
-  'What personal data we collect when you contact us or connect Instagram or WhatsApp, why we use it, cookies and analytics, retention, and your rights to access or delete it.',
+  'What personal data we collect through our contact form, Instagram and WhatsApp, why, cookies and analytics, retention, and your rights to access or delete it.',
   '/privacy-policy',
 )
 
