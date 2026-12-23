@@ -16,7 +16,10 @@ test.describe('SEO and Structured Data Verification', () => {
     await expect(robotsMeta).toHaveAttribute('content', 'index, follow')
     
     // Check Open Graph (og:url also without trailing slash)
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'WebSellPro')
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      'Website Design in Gujarat, India — WebSellPro',
+    )
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.websellpro.si')
   })
@@ -46,6 +49,12 @@ test.describe('SEO and Structured Data Verification', () => {
     expect(bodyText).toContain('/whatsapp')
     expect(bodyText).toContain('/privacy-policy')
     expect(bodyText).toContain('/terms')
+    expect(bodyText).toContain('/data-deletion')
+    expect(bodyText).toContain('/guides')
+    expect(bodyText).toContain('/guides/website-development-cost-in-india')
+    expect(bodyText).not.toContain('https://www.websellpro.si/api/')
+    expect(bodyText).not.toContain('https://www.websellpro.si/thank-you')
+    expect(bodyText).not.toContain('https://www.websellpro.si/privacy</loc>')
   })
 
   test('Robots.txt - valid and references sitemap', async ({ page }) => {
@@ -128,43 +137,122 @@ test.describe('SEO and Structured Data Verification', () => {
 
   test('All pages - unique titles and descriptions', async ({ page }) => {
     const routes = [
-      { path: '/', title: 'WebSellPro', desc: 'A web studio' },
-      { path: '/services', title: 'Services', desc: 'Website design and build' },
-      { path: '/approach', title: 'Approach', desc: 'How we work' },
-      { path: '/pricing', title: 'Pricing', desc: 'Three packages' },
-      { path: '/work', title: 'Work', desc: 'Ten live demo websites' },
-      { path: '/contact', title: 'Website enquiry', desc: 'Tell us what your website needs to do' },
-      { path: '/whatsapp', title: 'WhatsApp', desc: 'guided WhatsApp message' },
-      { path: '/privacy-policy', title: 'Privacy', desc: 'What personal data we collect' },
-      { path: '/terms', title: 'Terms', desc: 'Engagement terms' },
+      {
+        path: '/',
+        title: 'Website Design in Gujarat, India',
+        shareTitle: 'Website Design in Gujarat, India — WebSellPro',
+        description:
+          'WebSellPro designs and builds production websites for small businesses in Gujarat, India. Three packages start at ₹9,999 — we build the working site and show it to you before any invoice.',
+      },
+      {
+        path: '/services',
+        title: 'Website Design & Development Services in India — WebSellPro',
+        description:
+          'Website design and build, rebuilds and rescues, and three clear packages from ₹9,999. Production Next.js sites you own — repository and deployment handed to you at launch.',
+      },
+      {
+        path: '/approach',
+        title: 'About WebSellPro — WebSellPro',
+        description:
+          'A small web studio based in Gujarat, India. We build your site first and show it to you before any invoice — you own the repository and every credential at handover.',
+      },
+      {
+        path: '/pricing',
+        title: 'Pricing — WebSellPro',
+        description:
+          'Three packages: Local Launch at ₹9,999, Business Growth at ₹19,999, and Custom Studio from ₹34,999. You see the finished site before you are invoiced.',
+      },
+      {
+        path: '/work',
+        title: 'Work — WebSellPro',
+        description:
+          'Ten live demo websites for local businesses, from cafés to dentists to yoga studios. Studio demonstrations for fictional businesses, honestly labelled.',
+      },
+      {
+        path: '/contact',
+        title: 'Contact WebSellPro — WebSellPro',
+        description:
+          'Tell us what your website needs to do. Three clear packages start at ₹9,999. A few sentences is enough to begin; no call required.',
+      },
+      {
+        path: '/whatsapp',
+        title: 'WhatsApp — WebSellPro',
+        description:
+          'Tell us what the site has to do with our four-step guided WhatsApp message. No call required to get a quote.',
+      },
+      {
+        path: '/privacy-policy',
+        title: 'Privacy Policy — WebSellPro',
+        description:
+          'What personal data we collect through our contact form, Instagram and WhatsApp, why, cookies and analytics, retention, and your rights to access or delete it.',
+      },
+      {
+        path: '/terms',
+        title: 'Terms of Service — WebSellPro',
+        description:
+          'Engagement terms: build-before-you-buy, payment on approval, timelines, ownership of code and repository, portfolio permission, integration use, and liability limits.',
+      },
+      {
+        path: '/data-deletion',
+        title: 'Data Deletion Instructions — WebSellPro',
+        description:
+          'How to disconnect Instagram, delete the personal data we hold — including WhatsApp message records — and what happens after you ask. Send requests to hello@websellpro.si.',
+      },
+      {
+        path: '/guides',
+        title: 'Guides & Insights — WebSellPro',
+        description:
+          'Practical guides on website cost, scope and decisions for small businesses in India — written from what we can actually verify.',
+      },
+      {
+        path: '/guides/website-development-cost-in-india',
+        title: 'Website Development Cost in India — WebSellPro',
+        description:
+          'What drives website cost in India for a small business: pages, design, content, forms, integrations, domain, hosting and upkeep. A practical budget guide.',
+      },
     ]
-    
+
+    const titles = new Set<string>()
+    const descriptions = new Set<string>()
+
     for (const route of routes) {
-      await page.goto(`${PREVIEW_URL}${route.path}`, { waitUntil: 'domcontentloaded' })
-      
-      const title = await page.title()
-      expect(title).toContain(route.title)
-      
-      const metaDesc = page.locator('meta[name="description"]')
-      const descContent = await metaDesc.getAttribute('content')
-      expect(descContent).toBeTruthy()
-      expect(descContent!.length).toBeGreaterThan(0)
+      const response = await page.goto(`${PREVIEW_URL}${route.path}`, { waitUntil: 'domcontentloaded' })
+      expect(response?.ok(), `Expected 200 for ${route.path}`).toBe(true)
+      await expect(page).toHaveTitle(route.title)
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', route.description)
+
+      const canonical =
+        route.path === '/' ? 'https://www.websellpro.si' : `https://www.websellpro.si${route.path}`
+      const shareTitle = 'shareTitle' in route ? route.shareTitle : route.title
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', shareTitle)
+      await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', shareTitle)
+
+      expect(titles.has(route.title), `Duplicate title: ${route.title}`).toBe(false)
+      expect(descriptions.has(route.description), `Duplicate description for ${route.path}`).toBe(false)
+      titles.add(route.title)
+      descriptions.add(route.description)
     }
   })
 
-  test('Work page - category CTAs with prefill', async ({ page }) => {
+  test('Work page - image-led cards link to live demo sites', async ({ page }) => {
     await page.goto(`${PREVIEW_URL}/work`, { waitUntil: 'domcontentloaded' })
-    await page.waitForLoadState('networkidle')
-    
-    // Check category CTA links exist and have correct href pattern
-    const ctaLinks = page.locator('a[href*="/contact?category="]')
-    const count = await ctaLinks.count()
-    expect(count).toBeGreaterThan(0)
-    
-    // Check first CTA has correct format
-    const firstCta = ctaLinks.first()
-    const href = await firstCta.getAttribute('href')
-    expect(href).toMatch(/\/contact\?category=/)
+
+    const cards = page.locator('.range-card')
+    await expect(cards).toHaveCount(10)
+    await expect(cards.first().locator('.media-frame img')).toBeVisible()
+    await expect(page.locator('a[href^="https://"]').filter({ hasText: 'Open the live site' }).first()).toBeVisible()
+    await expect(page.locator('a[href*="contact?category="]')).toHaveCount(0)
+    await expect(page.locator('a[href*="contact?package="]')).toHaveCount(0)
+  })
+
+  test('Pricing page - package CTAs use package prefill', async ({ page }) => {
+    await page.goto(`${PREVIEW_URL}/pricing`, { waitUntil: 'domcontentloaded' })
+
+    for (const packageId of ['local-launch', 'business-growth', 'custom-studio']) {
+      await expect(page.locator(`a[href="/contact?package=${packageId}"]`)).toBeVisible()
+    }
+    await expect(page.locator('a[href*="contact?category="]')).toHaveCount(0)
   })
 
   test('Contact page links to the separate WhatsApp route', async ({ page }) => {
@@ -178,14 +266,10 @@ test.describe('SEO and Structured Data Verification', () => {
     await expect(page.locator('[data-enquiry]')).toBeVisible()
   })
 
-  test('Contact page - category prefill in EnquiryJourney (known limitation: Suspense boundary)', async ({ page }) => {
-    // This test documents the current behavior: the category prefill from URL params
-    // does not work on initial load due to the Suspense boundary around EnquiryJourney.
-    // The prefill works when navigating from /work page via client-side routing.
-    await page.goto(`${PREVIEW_URL}/contact?category=cafe`, { waitUntil: 'domcontentloaded', timeout: 90000 })
-    await page.waitForLoadState('load', { timeout: 90000 })
-    
-    // Verify page loads without error
+  test('Contact page - package prefill shows selected package', async ({ page }) => {
+    await page.goto(`${PREVIEW_URL}/contact?package=local-launch`, { waitUntil: 'domcontentloaded', timeout: 90000 })
+
     await expect(page.locator('h1')).toContainText('Tell us what your website needs to do')
+    await expect(page.locator('form')).toContainText('You are enquiring about Local Launch — ₹9,999.')
   })
 })

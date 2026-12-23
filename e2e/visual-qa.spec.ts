@@ -10,7 +10,7 @@ const routes = [
   { path: '/work', name: 'work' },
   { path: '/contact', name: 'contact' },
   { path: '/whatsapp', name: 'whatsapp' },
-  { path: '/privacy', name: 'privacy' },
+  { path: '/privacy-policy', name: 'privacy-policy' },
   { path: '/terms', name: 'terms' },
 ]
 
@@ -86,7 +86,7 @@ test.describe('Visual QA - Preview Deployment', () => {
     await expect(serviceIcons.first()).toBeVisible()
     
     // Check the published starting price in the lead
-    await expect(page.locator('text=₹9,999')).toBeVisible()
+    await expect(page.locator('text=₹9,999').first()).toBeVisible()
     
     // Check capability icons
     const capabilityIcons = page.locator('section >> text=Performance treated as a requirement')
@@ -126,22 +126,15 @@ test.describe('Visual QA - Preview Deployment', () => {
     await expect(page.locator('.price-card').first()).toBeVisible()
   })
 
-  test('Work page - Category icons and CTAs', async ({ page }) => {
+  test('Work page - image-led cards and live-site links', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto(`${PREVIEW_URL}/work`, { waitUntil: 'domcontentloaded' })
     await page.waitForLoadState('networkidle')
-    
-    // Check category icons in range cards
-    const rangeIcons = page.locator('.range-card .s-glass:has(svg.text-accent)')
-    await expect(rangeIcons.first()).toBeVisible()
-    
-    // Check category intro cards with icons
-    const categoryIntroIcons = page.locator('dl >> .s-glass:has(svg.text-accent)')
-    await expect(categoryIntroIcons.first()).toBeVisible()
-    
-    // Check "Get a [Category] website like this" CTAs
-    const categoryCTAs = page.locator('text=Get a')
-    await expect(categoryCTAs.first()).toBeVisible()
+
+    const rangeCards = page.locator('.range-card')
+    await expect(rangeCards).toHaveCount(10)
+    await expect(rangeCards.first().locator('.media-frame img')).toBeVisible()
+    await expect(page.locator('a[href^="https://"]').filter({ hasText: 'Open the live site' }).first()).toBeVisible()
     
     // Check fictional demo disclaimer
     await expect(page.locator('text=studio demonstration').first()).toBeVisible()
@@ -161,7 +154,7 @@ test.describe('Visual QA - Preview Deployment', () => {
   })
 
   test('Privacy page - Meta description length', async ({ page }) => {
-    await page.goto(`${PREVIEW_URL}/privacy`, { waitUntil: 'domcontentloaded' })
+    await page.goto(`${PREVIEW_URL}/privacy-policy`, { waitUntil: 'domcontentloaded' })
     await page.waitForLoadState('networkidle')
     
     // Check meta description in rendered HTML

@@ -346,7 +346,7 @@ test.describe('GA4 Analytics', () => {
 
       const heroPrimary = page.locator('[data-cta="hero_primary"]')
       await expect(heroPrimary).toBeVisible()
-      await expect(heroPrimary).toHaveAttribute('href', '#start')
+      await expect(heroPrimary).toHaveAttribute('href', '/contact')
 
       const heroSecondary = page.locator('[data-cta="hero_secondary"]')
       await expect(heroSecondary).toBeVisible()
@@ -364,7 +364,7 @@ test.describe('GA4 Analytics', () => {
       await expect(page.locator('[data-cta="services_cta"]')).toHaveCount(1)
 
       await page.goto('/work', { waitUntil: 'domcontentloaded' })
-      await expect(page.locator('[data-cta="work_cta"]')).toHaveCount(2)
+      await expect(page.locator('[data-cta="work_cta"]')).toHaveCount(1)
     })
 
     test('consent affects tracking behavior', async ({ page }) => {
