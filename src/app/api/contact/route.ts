@@ -9,6 +9,7 @@ import {
   SUBMISSION_ID,
   normalisePhone,
 } from '@/lib/enquiry'
+import { checkRateLimit, clientIpKey } from '@/lib/meta/rate-limit'
 
 export const runtime = 'nodejs'
 // Upstream gets 8s; the rest is headroom for cold start and the redirect Apps Script answers with.
@@ -38,14 +39,16 @@ export const maxDuration = 20
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 5
+const SHARED_MAX_PER_WINDOW = 20
 const UPSTREAM_TIMEOUT_MS = 8000
 // A person cannot read the form and write a message in under this. Bots that post straight
 // to the endpoint either omit the timing or send something faster.
 const MIN_FILL_MS = 1500
-// ponytail: per-instance memory, so the limit resets on cold start and is not shared
-// across regions. Enough to blunt a single noisy bot; move to a KV store if spam persists.
-// Retries of one enquiry share an id and must not burn the visitor's allowance, so the
-// limit counts distinct enquiries, not requests.
+// Defense-in-depth per-instance batch guard: distinct enquiries per IP. The
+// shared rate limiter below is the cross-instance cap; these maps only stop a
+// single instance turning one visitor's retries into extra sheet rows.
+// Retries of one enquiry share an id and must not burn the visitor's allowance,
+// so the local limit counts distinct enquiries, not requests.
 const hits = new Map<string, Map<string, number>>()
 // Enquiries the sheet has already confirmed, so a retry after a slow reply does not
 // round-trip again. Same per-instance caveat; the script's own id check is the real guard.
@@ -136,7 +139,12 @@ export async function POST(req: Request) {
   const elapsed = typeof body.elapsedMs === 'number' ? body.elapsedMs : NaN
   if (!(elapsed >= MIN_FILL_MS)) return NextResponse.json({ ok: true })
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const ip = clientIpKey(req.headers)
+  const sharedLimit = await checkRateLimit(`contact:${ip}`, SHARED_MAX_PER_WINDOW, WINDOW_MS)
+  if (sharedLimit.unavailable) {
+    return NextResponse.json({ error: 'rate_limit_unavailable' }, { status: 503 })
+  }
+  if (sharedLimit.limited) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
   if (limited(ip, submissionId)) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
 
   const name = str(body.name, LIMITS.name)

@@ -8,9 +8,8 @@ docs
 .env*
 node_modules
 .next
-# Deploy hygiene (2026-12-21 overnight mission): local artifacts and session records are inert
-# on a deployment and must not ship. package-lock.json is excluded so Vercel resolves the
-# canonical pnpm-lock.yaml — the untracked package-lock.json never reaches git-integration builds.
+# Internal planning, audit and release-report files are local-only and must not ship.
+.planning
 output
 qa-screenshots
 playwright-report
@@ -20,6 +19,14 @@ contact_test_out.txt
 meta_test_out.txt
 WEBSITE-*.md
 NOTION-SYNC-PENDING.md
-.planning
+CLAUDE.md
+*REPORT*.md
+*report*.md
+*AUDIT*.md
+*audit*.md
+*REVIEW*.md
+*review*.md
+META-*.md
+INDEPENDENT-*.md
 data
 package-lock.json

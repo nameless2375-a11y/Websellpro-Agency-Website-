@@ -1,13 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+const mocks = vi.hoisted(() => ({ query: vi.fn() }))
+vi.mock('@neondatabase/serverless', () => ({ neon: () => ({ query: mocks.query }) }))
 import { POST } from './route'
 import { CONSENT_VERSION } from '@/lib/enquiry'
+import { createRateLimitTestStore, type RateLimitTestStore } from '@/lib/meta/rate-limit.test-support'
 
 const OLD_SECRET = 'old-secret-for-route-tests'
 const NEW_SECRET = 'new-secret-for-route-tests'
 const WEBHOOK_URL = 'https://script.example.test/exec'
-const ENV_KEYS = ['CONTACT_WEBHOOK_URL', 'CONTACT_WEBHOOK_SECRET', 'CONTACT_WEBHOOK_SECRET_NEW'] as const
+const TEST_DB_URL = 'postgresql://synthetic:synthetic@example.invalid/db'
+const ENV_KEYS = ['CONTACT_WEBHOOK_URL', 'CONTACT_WEBHOOK_SECRET', 'CONTACT_WEBHOOK_SECRET_NEW', 'DATABASE_URL'] as const
 const originalEnv = new Map(ENV_KEYS.map((key) => [key, process.env[key]]))
 const mockFetch = vi.fn<typeof fetch>()
+let rateStore: RateLimitTestStore
 let caseNumber = 0
 
 function restoreEnv() {
@@ -20,6 +25,7 @@ function restoreEnv() {
 
 function setEnv(env: Partial<Record<(typeof ENV_KEYS)[number], string>>) {
   for (const key of ENV_KEYS) delete process.env[key]
+  process.env.DATABASE_URL = TEST_DB_URL
   Object.assign(process.env, env)
 }
 
@@ -75,6 +81,9 @@ describe('POST /api/contact', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.stubGlobal('fetch', mockFetch)
+    rateStore = createRateLimitTestStore()
+    mocks.query.mockReset()
+    mocks.query.mockImplementation(rateStore.query)
     setEnv({ CONTACT_WEBHOOK_URL: WEBHOOK_URL, CONTACT_WEBHOOK_SECRET: OLD_SECRET })
   })
 
@@ -247,5 +256,30 @@ describe('POST /api/contact', () => {
     expect(bodyText).not.toContain(WEBHOOK_URL)
     expect(bodyText).not.toContain(body.name)
     expect(bodyText).not.toContain(body.email)
+  })
+
+  it('returns 429 when the shared limiter reports the IP over the limit', async () => {
+    mocks.query.mockImplementation(async (text: string, params: unknown[] = []) => {
+      if (String(text).includes('rate_limit_buckets')) {
+        return [{ count: 21, window_end_ms: Date.now() + 60_000 }]
+      }
+      return rateStore.query(text, params)
+    })
+    const body = payload()
+    const response = await POST(request(body, '192.0.2.20'))
+    expect(response.status).toBe(429)
+    expect(await response.json()).toEqual({ error: 'rate_limited' })
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('fails closed with 503 when the shared rate-limit store fails', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    mocks.query.mockRejectedValue(new Error('shared store down'))
+    const body = payload()
+    const response = await POST(request(body, '192.0.2.21'))
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: 'rate_limit_unavailable' })
+    expect(mockFetch).not.toHaveBeenCalled()
+    spy.mockRestore()
   })
 })
